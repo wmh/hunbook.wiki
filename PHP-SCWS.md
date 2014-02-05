@@ -1,3 +1,5 @@
+## Installation
+
 ```
 wget -q -O - http://www.xunsearch.com/scws/down/scws-1.2.1.tar.bz2 | tar xjf -
 cd scws-1.2.1 ; ./configure ; sudo make install
@@ -26,3 +28,24 @@ cd /etc/php5/apache2/conf.d/
 sudo ln -s ../../mods-available/scws.ini 50-scws.ini
 sudo service apache2 restart
 ```
+
+## Dictionary
+
+http://www.xunsearch.com/scws/download.php
+
+wget http://www.xunsearch.com/scws/down/scws-dict-cht-utf8.tar.bz2
+tar jxvf scws-dict-cht-utf8.tar.bz2
+
+# Test Script
+
+<?php
+$sh = scws_open();
+scws_set_charset($sh, 'utf-8');
+scws_set_dict($sh, './dict_cht.utf8.xdb');
+scws_set_rule($sh, './scws-1.2.1/etc/rules.utf8.ini');
+$text = "這是一個新的建築與設計節目，將會介紹八位普立茲克獎建築大師及台灣傑出設計師。";
+scws_send_text($sh, $text);
+$top = scws_get_tops($sh, 5);
+foreach ($top as $data) {
+    echo $data['word'], "\t\t", $data['weight'], "\t", $data['attr'], "\t", $data['times'], "\n";
+}

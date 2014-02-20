@@ -25,3 +25,37 @@ try {
   throw $e;
 }
 ```
+
+## youtube
+
+### 查詢單一影片資訊
+
+```
+https://gdata.youtube.com/feeds/api/videos/0dJO0HyE8xE?v=2&alt=json
+```
+
+```
+https://gdata.youtube.com/feeds/api/videos/0dJO0HyE8xE?v=2&alt=json&fields=media:group(media:content(@yt:format))
+```
+
+```json
+{
+  "version": "1.0",
+  "encoding": "UTF-8",
+  "entry": {
+    "xmlns": "http://www.w3.org/2005/Atom",
+    "xmlns$media": "http://search.yahoo.com/mrss/",
+    "xmlns$yt": "http://gdata.youtube.com/schemas/2007",
+    "media$group": {
+      "media$content": [
+        {
+          "yt$format": 1
+        },
+        {
+          "yt$format": 6
+        }
+      ]
+    }
+  }
+}
+```

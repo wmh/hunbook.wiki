@@ -1,0 +1,23 @@
+
+
+## tag
+
+```
+# create tag
+git tag v20100930 61755a574a29175283b118ea2d3d39bc2852f449
+git tag -a v20100930 -m "Alpha launch"
+
+# delete tag
+git tag -d v20100930
+
+# push all tags
+git push --tags
+```
+
+```
+# rename tag
+git tag new old
+git tag -d old
+git push origin :refs/tags/old
+git push --tags
+```

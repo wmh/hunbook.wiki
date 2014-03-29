@@ -14,6 +14,7 @@ echo date('Y-m-d H:i:s');
 
 * PHP 5.5.3-1ubuntu2.2
 * Apache/2.4.6
+* nginx/1.4.1
 
 ### cli
 
@@ -67,6 +68,16 @@ Requests per second:    1701.84 [#/sec] (mean)
 ; with hhvm
 Time taken for tests:   4.086 seconds
 Requests per second:    1223.76 [#/sec] (mean)
+```
+
+### nginx
+
+```
+# ab -n 5000 -c 100 http://localhost:82/date.php
+
+; with opcache
+Time taken for tests:   0.726 seconds
+Requests per second:    6884.06 [#/sec] (mean)
 ```
 
 ## Ubuntu 13.10 i386

@@ -27,7 +27,7 @@ $ php variables.php
 ```
 # ab -n 5000 -c 100 http://localhost/date.php
 
-; without opcache
+; with opcache
 Time taken for tests:   0.553 seconds
 Requests per second:    9044.34 [#/sec] (mean)
 ```

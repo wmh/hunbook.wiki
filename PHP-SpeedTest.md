@@ -2,6 +2,61 @@
 git clone https://github.com/andrewmriley/PHP-Speed-Tests.git
 ```
 
+```
+vim /var/www/date.php
+```
+```php
+<?php 
+echo date('Y-m-d H:i:s');
+```
+
+## Ubuntu 13.10 x86_64
+
+* PHP 5.5.3-1ubuntu2.2
+* Apache/2.4.6
+
+### cli
+
+```
+$ php variables.php
+(int control) time: 1.1668109893799
+(int string) time: 1.689964056015
+(intval string) time: 2.401358127594
+(int int) time: 1.617959022522
+(intval int) time: 2.1769452095032
+(int string int) time: 1.7490780353546
+(intval string int) time: 2.4681680202484
+(int real) time: 1.4755160808563
+(intval real) time: 2.1999320983887
+```
+
+```
+$ hhvm variables.php
+(int control) time: 1.5424020290375
+(int string) time: 1.8267579078674
+(intval string) time: 1.7886610031128
+(int int) time: 1.570032119751
+(intval int) time: 1.603630065918
+(int string int) time: 2.0462698936462
+(intval string int) time: 1.8424439430237
+(int real) time: 1.6115400791168
+(intval real) time: 1.6298940181732
+```
+
+### apache2
+
+```
+# ab -n 5000 -c 100 http://localhost/date.php
+
+; with opcache
+Time taken for tests:   0.608 seconds
+Requests per second:    8224.85 [#/sec] (mean)
+
+; with hhvm
+Time taken for tests:   1.752 seconds
+Requests per second:    2854.13 [#/sec] (mean)
+```
+
 ## Ubuntu 13.10 i386
 
 * PHP 5.5.3-1ubuntu2.2
@@ -53,12 +108,6 @@ Requests per second:    9044.34 [#/sec] (mean)
 ```
 
 ### apache2
-
-* date.php
-```php
-<?php 
-echo date('Y-m-d H:i:s');
-```
 
 ```
 # ab -n 5000 -c 100 http://localhost/date.php

@@ -57,6 +57,18 @@ Time taken for tests:   1.752 seconds
 Requests per second:    2854.13 [#/sec] (mean)
 ```
 
+```
+# ab -n 5000 -c 100 http://localhost/codeigniter/index.php
+
+; with opcache
+Time taken for tests:   2.938 seconds
+Requests per second:    1701.84 [#/sec] (mean)
+
+; with hhvm
+Time taken for tests:   4.086 seconds
+Requests per second:    1223.76 [#/sec] (mean)
+```
+
 ## Ubuntu 13.10 i386
 
 * PHP 5.5.3-1ubuntu2.2

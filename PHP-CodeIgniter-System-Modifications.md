@@ -1,21 +1,21 @@
 ## system/libraries/Log.php
 
 * Modify log levels
-```
+```php
 protected $_levels	= array('ERROR' => '1', 'INFO' => '2',  'DEBUG' => '3', 'ALL' => '4');
 ```
 
 ## system/database/DB_driver.php
 
 * Disable save_queries for better performance by default
-```
+```php
 var $save_queries	= FALSE;
 ```
 
 ## system/database/DB_active_rec.php
 
 * Add SQL_CALC_FOUND_ROWS
-```
+```php
 //Line 31:
 var $ar_sql_calc_found_rows     = FALSE;
 

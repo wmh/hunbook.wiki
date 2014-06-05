@@ -1,6 +1,6 @@
 ## mandrillapp.com
 
-```
+```php
 <?php
 try {
   require_once 'src/Mandrill.php';

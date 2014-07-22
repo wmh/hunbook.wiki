@@ -123,6 +123,8 @@ KEY|Desc
 `:set nonu`|set no number
 `:set nu`|set number on
 `:set paste`|set paste mode
+`:set ff=unix`|change file format to unix
+`:set fileencoding=utf-8`|change file encoding to utf-8
 
 ## make
 

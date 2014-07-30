@@ -4,12 +4,16 @@
  + Ubuntu Server 13.10 x86_64 --> USB Mode: Forced FDD
  + Ubuntu Server 13.10 i386 --> USB Mode: Auto
 
-## Install Ubuntu inside Win7
+## Install Ubuntu 14.04 inside Win7
 
 + Boot From Ubuntu USB
 + Choose Install Ubuntu in Win7
 + Restart in Win7
 + Use Wubi (It works now!)
+
+### After kernel upgrade
+
++ If can't boot from the new kernel, edit ```/boot/grub/grub.cfg``` to boot from old kernal by default is a workaround. 
 
 ## apt source
 

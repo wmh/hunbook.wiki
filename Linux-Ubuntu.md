@@ -13,7 +13,7 @@
 
 ### After kernel upgrade
 
-+ If it can't boot from the new kernel, edit ```/boot/grub/grub.cfg``` to boot from old kernal by default is a workaround. 
++ If it can't boot from the new kernel, edit ```/boot/grub/grub.cfg``` to boot from the old kernel by default is a workaround. 
 
 ## apt source
 

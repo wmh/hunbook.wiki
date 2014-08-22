@@ -34,3 +34,12 @@ function sql_calc_found_rows($val = TRUE)
     return $this;
 }
 ```
+
+## system/database/drivers/postgre/postgre_driver.php
+
+* Modify `insert_id()`
+```php
+// Line 330~331
+$v = pg_version($this->conn_id); 
+$v = isset($v['server']) ? $v['server'] : 0; // 'server' key
+```

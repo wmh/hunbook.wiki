@@ -19,6 +19,12 @@ curl -b cookie.txt -c cookie.txt http://localhost/login
 curl -D headers.txt http://localhost/
 ```
 
+* `-d` POST
+
+```sh
+curl -d "user=user&password=pass" http://localhost/login
+```
+
 * `-u` 帶入帳號/密碼
 
 ```sh

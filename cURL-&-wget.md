@@ -1,9 +1,23 @@
 ## cURL
 
-*  `-i` 顯示 header
+*  `-i` 顯示 response header
 
 ```sh
 curl -i https://api.github.com/users/wmh
+```
+
+* `-v` verbose，可觀察 request header
+
+* `-b -c` 可存取 cookie
+
+```sh
+curl -b cookie.txt -c cookie.txt http://localhost/login
+```
+
+* `-D` 把 response header 寫入檔案
+
+```sh
+curl -D headers.txt http://localhost/
 ```
 
 * `-u` 帶入帳號/密碼

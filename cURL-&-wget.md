@@ -1,12 +1,11 @@
 ## cURL
 
-*  `-i` 顯示 response header
+* `-i` 顯示 response header
+* `-v` verbose，可觀察 request header
 
 ```sh
-curl -i https://api.github.com/users/wmh
+curl -i -v https://api.github.com/users/wmh
 ```
-
-* `-v` verbose，可觀察 request header
 
 * `-b -c` 可存取 cookie
 

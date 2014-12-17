@@ -25,6 +25,12 @@ curl -D headers.txt http://localhost/
 curl -d "user=user&password=pass" http://localhost/login
 ```
 
+* `-F` form string (for file upload)
+
+```sh
+curl -F "user=user" -F "key=val" -F "file=@/tmp/file.png" http://localhost/upload
+```
+
 * `-u` 帶入帳號/密碼
 
 ```sh

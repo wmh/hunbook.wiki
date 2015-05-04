@@ -33,6 +33,6 @@ RedirectMatch 301 ^/games(.*)$ http://wmh.github.io/games$1
 ### Remove server info
 
 ```conf
-ServerTokens ProductOnly
+ServerTokens Prod
 ServerSignature Off
 ```

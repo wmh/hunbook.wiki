@@ -27,3 +27,12 @@
 ```conf
 RedirectMatch 301 ^/games(.*)$ http://wmh.github.io/games$1
 ```
+
+## Security
+
+### Remove server info
+
+```conf
+ServerTokens ProductOnly
+ServerSignature Off
+```

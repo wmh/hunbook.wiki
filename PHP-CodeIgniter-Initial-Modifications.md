@@ -9,6 +9,12 @@ define('IS_DEV', getenv('PHP_ENV') === 'DEV');
 ```
 
 ```php
+# 3.x.x
+$_SERVER['CI_ENV'] = IS_DEV ? 'development' : 'production';
+```
+
+```php
+# 1.7.x
 	define('ENVIRONMENT', IS_DEV ? 'development' : 'production');
 ```
 

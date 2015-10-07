@@ -9,6 +9,7 @@ apt-get install git screen vim curl bison
 apt-get install apache2 mysql-server php5 php5-curl phpmyadmin
 apt-get install npm
 apt-get install Mercurial # for go-find-references
+apt-get install grc # universal coulouriser
 ```
 
 ### npm

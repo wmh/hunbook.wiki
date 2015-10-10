@@ -12,6 +12,12 @@ apt-get install Mercurial # for go-find-references
 apt-get install grc # universal coulouriser
 ```
 
+### php
+
+```
+curl -sS https://getcomposer.org/installer | php
+```
+
 ### npm
 
 ```
@@ -28,6 +34,7 @@ go-plus
 gp-rename
 linter
 linter-jshint
+linter-php
 minimap
 
 * https://github.com/FriendsOfPHP/PHP-CS-Fixer

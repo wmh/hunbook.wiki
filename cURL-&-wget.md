@@ -41,6 +41,12 @@ curl -i -u username https://api.github.com/users/wmh
 curl -i -u username:password https://api.github.com/users/wmh
 ```
 
+* S3 putObjct to presignedURL
+
+```sh
+curl -XPUT -H "Content-type: image/png" -T file.png {{presignedURL}}
+```
+
 ## wget
 
 * 直接使用 header 提供的檔名存檔

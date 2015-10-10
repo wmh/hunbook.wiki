@@ -59,3 +59,22 @@ https://gdata.youtube.com/feeds/api/videos/0dJO0HyE8xE?v=2&alt=json&fields=media
   }
 }
 ```
+
+## Aws S3
+
+### putObject presigened URL
+
+```php
+<?php
+try {
+    $command = $this->s3_client->getCommand('PutObject', [
+        'Bucket' => self::S3_BUCKET,
+        'Key' => $key,
+    ]);
+} catch (S3Exception $e) {
+    $this->errmsg = 'S3 Presign error';
+    return false;
+}
+$request = $this->s3_client->createPresignedRequest($command, '+10 minutes');
+$signedUrl = $request->getUri();
+```

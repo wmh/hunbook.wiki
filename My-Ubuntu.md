@@ -26,16 +26,17 @@ sudo npm install -g grunt-cli
 
 ### atom
 
-atom-autocomplete-php
-atom-beautify
-editorconfig
-file-icons
-go-plus
-gp-rename
-linter
-linter-jshint
-linter-php
-minimap
+* packages
+  * atom-autocomplete-php
+  * atom-beautify
+  * editorconfig
+  * file-icons
+  * go-plus
+  * gp-rename
+  * linter
+  * linter-jshint
+  * linter-php
+  * minimap
 
 * https://github.com/FriendsOfPHP/PHP-CS-Fixer
 * ```go get -v github.com/redefiance/go-find-references```

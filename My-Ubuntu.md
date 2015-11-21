@@ -1,3 +1,36 @@
+## Devices
+
+### RK3066 (CHUWI V17HD)
+
+* [Download](http://developer.android.com/sdk/index.html) & [Install SDK](http://developer.android.com/sdk/installing/index.html)
+* Edit udev rules (see step #3), the RK3066 Vendor ID is 2207
+* Restart udev (udevadm control --reload-rules)
+* Edit $HOME/.android/adb_usb.ini, add 0x2207 at the end of the file
+* Restart adb server (adb kill-server && adb start-server)
+* Plug & List your device (adb devices)
+
+### mt7601u (MI wifi)
+
+http://bbs.xiaomi.cn/t-10260085
+
+* https://github.com/eywalink/mt7601u
+* `sudo ./miwifi_build.sh`
+* `sudo apt-get install dhcp3-server`
+* `vim /etc/dhcp/dhcpd.conf`
+```
+subnet 192.168.199.0 netmask 255.255.255.0 {
+   range 192.168.199.10 192.168.199.20;
+   option routers 192.168.199.1;
+   option domain-name-servers 114.114.114.114;
+}
+```
+* `vim  /etc/default/isc-dhcp-server`
+```
+INTERFACES="ra0"
+```
+* `service isc-dhcp-server restart`
+* `sudo ./miwifi_work.sh`
+
 ## S410
 
 ### apt
@@ -10,6 +43,7 @@ apt-get install apache2 mysql-server php5 php5-curl phpmyadmin
 apt-get install npm
 apt-get install Mercurial # for go-find-references
 apt-get install grc # universal coulouriser
+apt-get install ruby # for gem # for grb
 ```
 
 ### php
@@ -22,6 +56,8 @@ curl -sS https://getcomposer.org/installer | php
 
 ```
 sudo npm install -g grunt-cli
+sudo npm install -g jshint
+sudo npm install -g uglifyjs
 ```
 
 ### atom

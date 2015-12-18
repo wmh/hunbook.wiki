@@ -73,6 +73,8 @@ sudo npm install -g uglifyjs
   * linter-jshint
   * linter-php
   * minimap
+  * nginx
+  * project-manager
 
 * https://github.com/FriendsOfPHP/PHP-CS-Fixer
 * ```go get -v github.com/redefiance/go-find-references```

@@ -2,6 +2,12 @@
 
 ## sed
 
+* Show single line
+
+```
+sed -n '123p' myfile
+```
+
 * Remove first N lines
 ```
 sed -i '1,10d' myfile

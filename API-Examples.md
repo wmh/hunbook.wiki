@@ -78,3 +78,20 @@ try {
 $request = $this->s3_client->createPresignedRequest($command, '+10 minutes');
 $signedUrl = $request->getUri();
 ```
+
+### Cloudfront cli create-invalidation
+
+```sh
+# backward compatible
+/usr/bin/aws --profile my-profile \
+    cloudfront create-invalidation \
+    --distribution-id YOUR-DIST-ID \
+    --invalidation-batch '{"Paths":{"Quantity":1,"Items":["/favicon.ico"]},"CallerReference":"my-invalidation-`date +%Y%m%d%H%M%S`"}'
+
+# new Shorthand Syntax
+/usr/bin/aws --profile my-profile \
+    cloudfront create-invalidation \
+    --distribution-id YOUR-DIST-ID \
+    --invalidation-batch "Paths={Quantity=1,Items=[/favicon.ico]},CallerReference=my-invalidation-`date +%Y%m%d%H%M%S`"
+#
+```

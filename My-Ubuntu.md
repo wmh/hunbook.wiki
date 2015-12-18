@@ -40,6 +40,7 @@ apt-get install libappindicator1 # for chrome
 apt-get -f install
 apt-get install git screen vim curl bison
 apt-get install apache2 mysql-server php5 php5-curl phpmyadmin
+apt-get install composer
 apt-get install npm
 apt-get install Mercurial # for go-find-references
 apt-get install grc # universal coulouriser
@@ -65,6 +66,7 @@ sudo npm install -g uglifyjs
 * packages
   * atom-autocomplete-php
   * atom-beautify
+    * ctrl-alt-b
   * editorconfig
   * file-icons
   * go-plus
@@ -74,7 +76,10 @@ sudo npm install -g uglifyjs
   * linter-php
   * minimap
   * nginx
+  * markdown-preview
+    * ctrl-shift-m
   * project-manager
+    * alt-shift-p
 
 * https://github.com/FriendsOfPHP/PHP-CS-Fixer
 * ```go get -v github.com/redefiance/go-find-references```

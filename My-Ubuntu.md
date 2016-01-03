@@ -40,6 +40,7 @@ apt-get install libappindicator1 # for chrome
 apt-get -f install
 apt-get install git screen vim curl bison
 apt-get install apache2 mysql-server php5 php5-curl phpmyadmin
+apt-get install redis-server
 apt-get install composer
 apt-get install npm
 apt-get install Mercurial # for go-find-references
@@ -69,15 +70,16 @@ sudo npm install -g uglifyjs
     * ctrl-alt-b
   * editorconfig
   * file-icons
+  * git-blame
   * go-plus
   * gp-rename
   * linter
   * linter-jshint
   * linter-php
   * minimap
-  * nginx
   * markdown-preview
     * ctrl-shift-m
+  * nginx
   * project-manager
     * alt-shift-p
 

@@ -68,6 +68,8 @@ sudo npm install -g uglifyjs
   * atom-autocomplete-php
   * atom-beautify
     * ctrl-alt-b
+    * PHP-CS-Fixer
+      * ctrl-super-s
   * editorconfig
   * file-icons
   * git-blame

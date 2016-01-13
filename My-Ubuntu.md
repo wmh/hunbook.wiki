@@ -59,7 +59,7 @@ curl -sS https://getcomposer.org/installer | php
 ```
 sudo npm install -g grunt-cli
 sudo npm install -g jshint
-sudo npm install -g uglifyjs
+sudo npm install -g uglifyjs json-minify
 ```
 
 ### atom
@@ -82,8 +82,6 @@ sudo npm install -g uglifyjs
   * markdown-preview
     * ctrl-shift-m
   * nginx
-  * project-manager
-    * alt-shift-p
 
 * https://github.com/FriendsOfPHP/PHP-CS-Fixer
 * ```go get -v github.com/redefiance/go-find-references```

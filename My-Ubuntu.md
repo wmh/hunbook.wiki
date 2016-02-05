@@ -15,7 +15,7 @@ http://bbs.xiaomi.cn/t-10260085
 
 * https://github.com/eywalink/mt7601u
 * `sudo ./miwifi_build.sh`
-* `sudo apt-get install dhcp3-server`
+* `sudo apt-get install isc-dhcp-server`
 * `vim /etc/dhcp/dhcpd.conf`
 ```
 subnet 192.168.199.0 netmask 255.255.255.0 {
@@ -29,7 +29,28 @@ subnet 192.168.199.0 netmask 255.255.255.0 {
 INTERFACES="ra0"
 ```
 * `service isc-dhcp-server restart`
+* `vim /etc/Wireless/RT2870AP/RT2870AP.dat` # to change ssid/password
 * `sudo ./miwifi_work.sh`
+
+* ubuntu 15.10 method1: http://www.linuxdiyf.com/linux/15469.html
+
+```
+sudo apt-get install bcmwl-kernel-source
+```
+
+* ubuntu 15.10 method2: http://forum.ubuntu.org.cn/viewtopic.php?f=116&t=474779
+
+```
+http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.3.3-wily/
+注意 连配套的头文件一起下载 安装
+例 下载
+linux-image-4.3.3-040303-generic_4.3.3-040303.201512150130_amd64.deb
+linux-headers-4.3.3-040303_4.3.3-040303.201512150130_all.deb
+linux-headers-4.3.3-040303-generic_4.3.3-040303.201512150130_amd64.deb
+用 dpkg -i 安装
+sudo dpkg -i linux-image-4.3.3*.deb
+sudo dpkg -i linux-headers-4.3.3*.deb
+```
 
 ## S410
 

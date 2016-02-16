@@ -4,6 +4,12 @@
 
 ## elasticsearch.yml
 
+* Memory Settings
+ * mlockall
+```
+bootstrap.mlockall: true
+```
+
 * a small index
 ```
 index.number_of_shards: 1

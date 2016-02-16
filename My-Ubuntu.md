@@ -24,7 +24,7 @@ subnet 192.168.199.0 netmask 255.255.255.0 {
    option domain-name-servers 114.114.114.114;
 }
 ```
-* `vim  /etc/default/isc-dhcp-server`
+* `vim /etc/default/isc-dhcp-server`
 ```
 INTERFACES="ra0"
 ```

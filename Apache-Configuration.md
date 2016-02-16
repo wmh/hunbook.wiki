@@ -36,3 +36,11 @@ RedirectMatch 301 ^/games(.*)$ http://wmh.github.io/games$1
 ServerTokens Prod
 ServerSignature Off
 ```
+
+### Access control by host
+
+```conf
+Order deny,allow
+Deny from all
+Allow from dev.example.com
+```

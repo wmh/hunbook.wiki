@@ -59,6 +59,7 @@ sudo dpkg -i linux-headers-4.3.3*.deb
 ```
 apt-get install libappindicator1 # for chrome
 apt-get -f install
+apt-get install fail2ban # server
 apt-get install git screen vim curl bison
 apt-get install apache2 mysql-server php5 php5-curl phpmyadmin
 apt-get install redis-server

@@ -38,7 +38,7 @@ INTERFACES="ra0"
 sudo apt-get install bcmwl-kernel-source
 ```
 
-* ubuntu 15.10 method2: http://forum.ubuntu.org.cn/viewtopic.php?f=116&t=474779
+<!-- * ubuntu 15.10 method2: http://forum.ubuntu.org.cn/viewtopic.php?f=116&t=474779
 
 ```
 http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.3.3-wily/
@@ -50,6 +50,13 @@ linux-headers-4.3.3-040303-generic_4.3.3-040303.201512150130_amd64.deb
 用 dpkg -i 安装
 sudo dpkg -i linux-image-4.3.3*.deb
 sudo dpkg -i linux-headers-4.3.3*.deb
+``` -->
+
+## mi3
+
+* Read-only file system
+```
+mount -o remount,rw /system
 ```
 
 ## S410
@@ -68,6 +75,7 @@ apt-get install npm
 apt-get install Mercurial # for go-find-references
 apt-get install grc # universal coulouriser
 apt-get install ruby # for gem # for grb
+apt-get install android android-tools-adb
 ```
 
 ### php

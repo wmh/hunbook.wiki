@@ -26,6 +26,12 @@ index.number_of_replicas: 0
 
 ## Examples
 
+### count API
+
+```
+http://127.0.0.1:9200/index-2016.01.01/indextype/_count?q=
+```
+
 ### query DSL
 
 ```
@@ -56,5 +62,56 @@ index.number_of_replicas: 0
             ]
         }
     }
+}
+```
+
+### aggregation
+
+```
+{
+  "size": 0,
+  "aggregations": {
+    "top": {
+      "terms": {
+        "field":"FieldName",
+        "size": 100
+      }
+    }
+  }
+}
+```
+
+```
+{
+  "aggregations": {
+    "Status1": {
+      "filter": {
+        "term" : { "Status" : "1"}
+      }
+    },
+    "Status2": {
+      "filter": {
+        "term" : { "Status" : "2"}
+      }
+    }
+  }
+}
+```
+
+
+```
+{
+  "aggregations": {
+    "TwoFields": {
+      "filter": {
+        "bool" : {
+          "must" : [
+            {"term" : { "FirstField" : "1" }},
+            {"term" : { "SecondField" : "2" }}
+          ]
+        }
+      }
+    }
+  }
 }
 ```

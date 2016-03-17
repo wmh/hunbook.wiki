@@ -100,6 +100,9 @@ sudo npm install -g uglifyjs json-minify
     * ctrl-alt-b
     * PHP-CS-Fixer
       * ctrl-super-s
+  * case-conversion
+    * ctrl-k ctrl-u ToUpperCase
+    * ctrl-k ctrl-l ToLowerCase
   * editorconfig
   * file-icons
   * git-blame
@@ -112,6 +115,8 @@ sudo npm install -g uglifyjs json-minify
   * markdown-preview
     * ctrl-shift-m
   * nginx
+  * sort-lines
+    * a
 
 * https://github.com/FriendsOfPHP/PHP-CS-Fixer
 * ```go get -v github.com/redefiance/go-find-references```

@@ -19,5 +19,6 @@ $query = $this->db->get('mytable');
 $this->db->select('title, content, date');
 $this->db->from('mytable');
 $this->db->order_by('cnt', 'DESC');
+$this->db->limit(100);
 $query = $this->db->get();
 ```

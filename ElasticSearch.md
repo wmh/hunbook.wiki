@@ -64,6 +64,24 @@ http://127.0.0.1:9200/index-2016.01.01/indextype/_count?q=
     }
 }
 ```
+```
+{
+    "query" : {
+        "bool": {
+            "must": [
+                { "match" : { "name" : "filedName" } },
+                { "match" : { "status" : "1" } }
+            ],
+            "filter" : {
+                "or" : [
+                    { "term" : { "code" : "101"} },
+                    { "term" : { "code" : "102"} }
+                ]
+            }
+        }
+    }
+}
+```
 
 ### aggregation
 

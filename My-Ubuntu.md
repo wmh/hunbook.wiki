@@ -116,7 +116,8 @@ sudo npm install -g uglifyjs json-minify
     * ctrl-shift-m
   * nginx
   * sort-lines
-    * a
+    * F5
+  * split-diff
 
 * https://github.com/FriendsOfPHP/PHP-CS-Fixer
 * ```go get -v github.com/redefiance/go-find-references```

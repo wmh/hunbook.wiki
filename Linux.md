@@ -1,4 +1,19 @@
 
+## awk
+
+```
+aws s3 ls s3:/my-bucket/ | awk '{print $4}'
+```
+
+## cut
+
+```
+cut -c 1-100 logfile
+```
+
+```
+cat logfile | cut -c 1-100 | less
+```
 
 ## sed
 

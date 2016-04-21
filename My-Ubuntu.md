@@ -76,6 +76,7 @@ apt-get install Mercurial # for go-find-references
 apt-get install grc # universal coulouriser
 apt-get install ruby # for gem # for grb
 apt-get install android android-tools-adb
+apt-get install meld
 ```
 
 ### php

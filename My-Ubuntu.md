@@ -59,6 +59,20 @@ sudo dpkg -i linux-headers-4.3.3*.deb
 mount -o remount,rw /system
 ```
 
+## Ubuntu Release upgrade
+
+### 16.04
+
+* php7 conf for apache2
+* php7 extensions
+  * php7.0-curl
+  * php7.0-intl
+  * php7.0-mbstring
+* mysql-server
+  * purge and install
+  * sudo mysql_secure_installation
+  * user cannot login root without password
+
 ## S410
 
 ### apt

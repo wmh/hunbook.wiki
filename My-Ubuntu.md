@@ -72,6 +72,7 @@ mount -o remount,rw /system
   * purge and install
   * sudo mysql_secure_installation
   * user cannot login root without password
+* eclipse purge and re-install
 
 ## S410
 
@@ -110,6 +111,8 @@ sudo npm install -g uglifyjs json-minify
 ### atom
 
 * packages
+  * activate-power-mode
+    * ctrl-alt-o
   * atom-autocomplete-php
   * atom-beautify
     * ctrl-alt-b
@@ -130,6 +133,7 @@ sudo npm install -g uglifyjs json-minify
   * minimap
   * markdown-preview
     * ctrl-shift-m
+  * merge-conflicts
   * nginx
   * sort-lines
     * F5

@@ -40,3 +40,11 @@ $str = $this->db->insert('mytable', [
   'field2' => 'value2',
 ]);
 ```
+
+* UPDATE
+
+```
+$this->db->set('field', 'field+1', FALSE);
+$this->db->where('id', 2);
+$this->db->update('mytable');
+```

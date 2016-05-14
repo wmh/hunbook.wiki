@@ -123,6 +123,7 @@ sudo npm install -g uglifyjs json-minify
   * git-blame
   * go-plus
   * gp-rename
+  * language-babel
   * linter
   * linter-jshint
   * linter-php

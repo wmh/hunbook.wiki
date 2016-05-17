@@ -22,3 +22,15 @@ upload: sub-folder/a.png to s3://mybucket/folder/a.zip
 ```
 aws s3 sync /data/backup-folder s3://mybucket/backup-folder
 ```
+
+ * 以月份和主機名區分目錄的備份方式
+ ```
+ export AWS_ACCESS_KEY_ID=...;
+ export AWS_SECRET_ACCESS_KEY=...;
+ YESTERDAY_YM=`date -d yesterday +%Y.%m`
+ /usr/bin/aws s3 sync \
+     /path/to/mylogs/ \
+     s3://mybucket/mylogs/${YESTERDAY_YM}/${HOSTNAME}/ \
+     --exclude "*" \
+     --include "prefix.log.${YESTERDAY_YM}*";
+ ```

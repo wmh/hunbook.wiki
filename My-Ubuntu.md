@@ -68,6 +68,7 @@ mount -o remount,rw /system
   * php7.0-curl
   * php7.0-intl
   * php7.0-mbstring
+  * php-redis
 * mysql-server
   * purge and install
   * sudo mysql_secure_installation

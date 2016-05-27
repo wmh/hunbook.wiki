@@ -48,3 +48,13 @@ $this->db->set('field', 'field+1', FALSE);
 $this->db->where('id', 2);
 $this->db->update('mytable');
 ```
+
+```
+$data = array(
+        'title' => $title,
+        'name' => $name,
+        'date' => $date
+);
+$this->db->where('id', $id);
+$this->db->update('mytable', $data);
+```

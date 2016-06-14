@@ -69,6 +69,7 @@ mount -o remount,rw /system
   * php7.0-intl
   * php7.0-mbstring
   * php-redis
+* php-fpm
 * rm /etc/cron.d/php5
 * mysql-server
   * purge and install

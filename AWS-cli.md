@@ -34,3 +34,23 @@ aws s3 sync /data/backup-folder s3://mybucket/backup-folder
      --exclude "*" \
      --include "prefix.log.${YESTERDAY_YM}*";
  ```
+
+* 複製特定檔案
+```
+aws --profile myprofile s3 cp dist/files/ s3://mybucket/files/ \
+  --recursive --acl public-read --exclude "*" --include "*.jpg" \
+  --content-type "image/jpg" --content-encoding "image/jpg" --cache-control "max-age=864000"
+```
+
+## CloudFront
+
+```
+aws --profile myprofile cloudfront create-invalidation \
+  --distribution-id EXXXXXXXXXXX \
+  --invalidation-batch \
+  '{"Paths":{"Quantity":2,"Items":["/index.html","/data.json"]},"CallerReference":"my-invalidation-'`date +%Y%m%d%H%M%S`'"}'
+```
+
+```
+aws --profile myprofile cloudfront get-invalidation --distribution-id EXXXXXXXXXXX --id I7XXXXXXXXX
+```

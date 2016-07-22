@@ -42,6 +42,14 @@ aws --profile myprofile s3 cp dist/files/ s3://mybucket/files/ \
   --content-type "image/jpg" --content-encoding "image/jpg" --cache-control "max-age=864000"
 ```
 
+* 透過 PresignedURL 上傳 S3
+```
+curl -XPUT -H "Content-Type: image/jpg" -T photo.jpg "PresignedURL"
+```
+```
+curl -XPUT -H "x-amz-acl:public-read" -T file.bin "PresignedURL"
+```
+
 ## CloudFront
 
 ```

@@ -15,6 +15,14 @@ http://bbs.xiaomi.cn/t-10260085
 
 * https://github.com/eywalink/mt7601u
 * `sudo ./miwifi_build.sh`
+* `sudo vim /etc/network/interfaces`
+```
+auto wlxf0b42931c5e9
+iface wlxf0b42931c5e9 inet static
+    address 192.168.2.1
+    netmask 255.255.255.0
+```
+* `sudo service networking restart`
 * `sudo apt-get install isc-dhcp-server`
 * `vim /etc/dhcp/dhcpd.conf`
 ```
@@ -26,7 +34,7 @@ subnet 192.168.199.0 netmask 255.255.255.0 {
 ```
 * `vim /etc/default/isc-dhcp-server`
 ```
-INTERFACES="ra0"
+INTERFACES="wlxf0b42931c5e9"
 ```
 * `service isc-dhcp-server restart`
 * `vim /etc/Wireless/RT2870AP/RT2870AP.dat` # to change ssid/password

@@ -133,3 +133,38 @@ http://127.0.0.1:9200/index-2016.01.01/indextype/_count?q=
   }
 }
 ```
+
+```
+{
+    "aggregations": {
+        "top_source": {
+            "terms": {
+                "field": "DataSource",
+                "size": 10
+            },
+            "aggs": {
+                "inc0" : {
+                    "filter" : {
+                        "term" : { "IncomingCall" : "0"}
+                    }
+                },
+                "inc1" : {
+                    "filter" : {
+                        "term" : { "IncomingCall" : "1"}
+                    }
+                },
+                "inc2" : {
+                    "filter" : {
+                        "term" : { "IncomingCall" : "2"}
+                    }
+                },
+                "inc3" : {
+                    "filter" : {
+                        "term" : { "IncomingCall" : "3"}
+                    }
+                }
+            }
+        }
+    }
+}
+```

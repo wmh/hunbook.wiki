@@ -1,3 +1,9 @@
+## EC2
+
+```
+aws --profile vpn ec2 stop-instances --instance-ids i-0ae6ed95 --region ap-northeast-1
+```
+
 ## S3
 
 * AWS S3 cli 的 cp 沒有 copy folder 的概念，會把來源打散

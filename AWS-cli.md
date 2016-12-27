@@ -68,3 +68,16 @@ aws --profile myprofile cloudfront create-invalidation \
 ```
 aws --profile myprofile cloudfront get-invalidation --distribution-id EXXXXXXXXXXX --id I7XXXXXXXXX
 ```
+
+## DynamoDB
+
+* Query
+
+```
+aws dynamodb query \
+  --region=ap-southeast-1 \
+  --table-name=GeoList \
+  --index-name=geohash-index \
+  --key-condition-expression="geohash=:h" \
+  --expression-attribute-values='{":h":{"S":"wsmf88"}}'
+```

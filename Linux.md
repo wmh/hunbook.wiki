@@ -5,6 +5,12 @@
 aws s3 ls s3:/my-bucket/ | awk '{print $4}'
 ```
 
+* split
+
+```
+awk '{split($7,a,"/"); print a[5]}'
+```
+
 ## cut
 
 ```

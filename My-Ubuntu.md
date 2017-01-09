@@ -129,6 +129,7 @@ sudo npm install -g uglifyjs json-minify
     * ctrl-alt-b
     * PHP-CS-Fixer
       * ctrl-super-s
+  * atom-ternjs
   * case-conversion
     * ctrl-k ctrl-u ToUpperCase
     * ctrl-k ctrl-l ToLowerCase

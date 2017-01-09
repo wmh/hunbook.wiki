@@ -68,3 +68,11 @@ bind '"":history-search-forward'
 bindkey '^[OA' history-search-backward
 bindkey '^[OB' history-search-forward
 ```
+
+## tc
+
+```
+tc qdisc show
+tc class show dev eth0
+tc filter show dev eth0
+```

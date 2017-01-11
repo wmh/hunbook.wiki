@@ -4,7 +4,17 @@
  * 可節省掃描的資料容量（省錢）
  * s3 路徑和資料來源都必須要有 partition 的欄位
 
+* struct data type
 
+```
+CREATE EXTERNAL TABLE IF NOT EXISTS default.structdata (
+  name string, androidid int, mcc int, log_details struct<uid:string,invite_code:string,register_time:int,trial_quota:int,trial_time:int,gained_quota:int,gained_time:int,invited_user:int,invited_user_gained:int,last_signin_date:string,signin_days:int,signin_points:array<int>,longest_signin_days:int>
+)
+ROW FORMAT SERDE 'org.openx.data.jsonserde.JsonSerDe'
+WITH SERDEPROPERTIES (
+'serialization.format' = '1'
+) LOCATION 's3://paramaplab1/json/'
+```
 
 ## Redshift
 

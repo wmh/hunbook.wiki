@@ -168,3 +168,32 @@ http://127.0.0.1:9200/index-2016.01.01/indextype/_count?q=
     }
 }
 ```
+
+* Top Count with Average
+
+```
+'body' => [
+    'query' => [
+        'range' => [
+            '@timestamp' => [
+                'gte' => 1000*(time() - 1*60),
+            ],
+        ],
+    ],
+    'aggregations' => [
+        'top_request' => [
+            'terms' => [
+                'field' => 'request',
+                'size' => 30,
+            ],
+            'aggs' => [
+                'avg_time' => [
+                    'avg' => [
+                        'field' => 'upstream_response_time',
+                    ],
+                ],
+            ],
+        ],
+    ],
+],
+```

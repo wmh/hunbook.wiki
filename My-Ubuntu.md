@@ -105,6 +105,11 @@ apt-get install android android-tools-adb
 apt-get install meld
 ```
 
+```
+apt install libjpeg62 # CoR
+apt install fcitx-anthy # japanese input
+```
+
 ### php
 
 ```

@@ -26,7 +26,7 @@ SELECT * FROM structdata WHERE log_details.trial_time=20;
 
 ## Redshift
 
-* COPY
+* COPY FROM S3
  * target table 欄位可以比較多，給 FILLRECORD 參數可填入預設值
  * source 欄位比較多則會出錯，只能先存到暫存表再複製到目的表
 
@@ -37,9 +37,20 @@ COPY public.test1(datetime,host,mcc,uuid,cnl,dt)
   FILLRECORD TRUNCATECOLUMNS IGNOREBLANKLINES MAXERROR 100;
 ```
 
+* UNLOAD TO S3
+
 ```
 UNLOAD ('SELECT DISTINCT uuid FROM test1 WHERE uuid<>\\'\\' AND (mcc=\\'310\\' OR mcc=\\'311\\')')
   TO 's3://my-bucket/my/path/uuid.log'
   CREDENTIALS 'aws_access_key_id=A...Q;aws_secret_access_key=0...N'
   GZIP NULL '' ALLOWOVERWRITE;
+```
+
+* COPY FROM DynamoDB
+
+```
+COPY public.users
+  FROM 'dynamodb://Users'
+  CREDENTIALS 'aws_access_key_id=A...Q;aws_secret_access_key=0...N'
+  readratio 90 MAXERROR 100;
 ```

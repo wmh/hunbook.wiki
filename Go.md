@@ -9,7 +9,7 @@ go get github.com/tools/godep
 godep save
 ```
 
-## Go1.5 by gcm
+## Go1.5+ by gcm
 
 ```shell
 gvm install go1.4.3

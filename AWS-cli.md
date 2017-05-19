@@ -81,3 +81,11 @@ aws dynamodb query \
   --key-condition-expression="geohash=:h" \
   --expression-attribute-values='{":h":{"S":"wsmf88"}}'
 ```
+
+```
+aws dynamodb scan \
+  --region=us-west-2 \
+  --table-name=vpnServers \
+  --filter-expression="instance_type<>:supprt_type" \
+  --expression-attribute-values='{":supprt_type":{"S":"support"}}'
+```

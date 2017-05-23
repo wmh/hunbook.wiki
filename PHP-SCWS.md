@@ -1,9 +1,9 @@
 ## Installation
 
 ```
-wget -q -O - http://www.xunsearch.com/scws/down/scws-1.2.1.tar.bz2 | tar xjf -
-cd scws-1.2.1 ; ./configure ; sudo make install
-(==> installed in /usr/local/bin/scws)
+wget -q -O - http://www.xunsearch.com/scws/down/scws-1.2.3.tar.bz2 | tar xjf -
+cd scws-1.2.3 ; ./configure ; sudo make install
+(==> installed in /usr/local/scws)
 ```
 
 ```
@@ -11,7 +11,7 @@ cd scws-1.2.1 ; ./configure ; sudo make install
 ```
 
 ```
-cd /etc/php5/mods-available
+cd /etc/php/7.0/mods-available
 sudo vim scws.ini
 extension = scws.so
 scws.default.charset = utf-8
@@ -19,12 +19,12 @@ scws.default.fpath = $prefix/etc
 ```
 
 ```
-cd /etc/php5/cli/conf.d
+cd /etc/php/7.0/cli/conf.d
 sudo ln -s ../../mods-available/scws.ini 50-scws.ini
 ```
 
 ```
-cd /etc/php5/apache2/conf.d/
+cd /etc/php/7.0/apache2/conf.d
 sudo ln -s ../../mods-available/scws.ini 50-scws.ini
 sudo service apache2 restart
 ```

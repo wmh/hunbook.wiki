@@ -3,6 +3,7 @@
 * partition
  * 可節省掃描的資料容量（省錢）
  * s3 路徑和資料來源都必須要有 partition 的欄位
+ * reload: `MSCK REPAIR TABLE table_name`
 
 * struct data type
 

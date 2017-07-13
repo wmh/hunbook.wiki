@@ -89,3 +89,31 @@ aws dynamodb scan \
   --filter-expression="instance_type<>:supprt_type" \
   --expression-attribute-values='{":supprt_type":{"S":"support"}}'
 ```
+
+## CloudWatch
+
+* ReadThrottleEvents
+
+```
+aws dynamodb list-tables --output text | awk '{print $2}' |
+while read line
+	do aws cloudwatch put-metric-alarm --alarm-name $line"-ReadThrottleEvents"  \
+	--alarm-description "ReadThrottleEvents exceeds 100 in a minute" --namespace AWS/DynamoDB \
+	--metric-name ReadThrottleEvents --dimensions Name=TableName,Value=$line --statistic Sum --threshold 100 \
+	--comparison-operator GreaterThanOrEqualToThreshold --period 60 --evaluation-periods 1 \
+	--alarm-actions arn:aws:sns:ap-northeast-1:123456789012:dynamodb
+done
+```
+
+* WriteThrottleEvents
+
+```
+aws dynamodb list-tables --output text | awk '{print $2}' |
+while read line
+	do aws cloudwatch put-metric-alarm --alarm-name $line"-WriteThrottleEvents"  \
+	--alarm-description "WriteThrottleEvents exceeds 100 in a minute" --namespace AWS/DynamoDB \
+	--metric-name WriteThrottleEvents --dimensions Name=TableName,Value=$line --statistic Sum --threshold 100 \
+	--comparison-operator GreaterThanOrEqualToThreshold --period 60 --evaluation-periods 1 \
+	--alarm-actions arn:aws:sns:ap-northeast-1:123456789012:dynamodb
+done
+```

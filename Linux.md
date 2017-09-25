@@ -89,3 +89,12 @@ tc qdisc show
 tc class show dev eth0
 tc filter show dev eth0
 ```
+
+## rpm
+
+* find package by file
+
+```
+# rpm -qf /usr/bin/scp
+openssh-clients-5.3p1-123.el6_9.x86_64
+```

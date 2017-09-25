@@ -56,6 +56,12 @@ curl -XPUT -H "Content-Type: image/jpg" -T photo.jpg "PresignedURL"
 curl -XPUT -H "x-amz-acl:public-read" -T file.bin "PresignedURL"
 ```
 
+* 模擬建立目錄
+
+```
+aws s3api put-object --bucket mybucket --key path/to/new/folder/
+```
+
 ## CloudFront
 
 ```

@@ -2,6 +2,12 @@
 
 * http://elasticsearch-cheatsheet.jolicode.com/
 
+## conf
+
+* /etc/elasticsearch/elasticsearch.yml
+* /etc/sysconfig/elasticsearch
+* /etc/sysconfig/kibana
+
 ## elasticsearch.yml
 
 * Memory Settings

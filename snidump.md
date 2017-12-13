@@ -3,8 +3,9 @@
 ## CentOS
 
 ```
-yum install libpcap-devel
-yum install pcre-devel
+yum install -y git libpcap-devel pcre-devel
+git clone https://github.com/kontaxis/snidump.git
+cd snidump
 make
 ```
 

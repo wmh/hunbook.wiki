@@ -5,6 +5,25 @@
  * s3 路徑和資料來源都必須要有 partition 的欄位
  * reload: `MSCK REPAIR TABLE table_name`
 
+```
+CREATE EXTERNAL TABLE IF NOT EXISTS my_api_log (
+  `datetime` timestamp,
+  `name` string,
+  `mcc` string,
+  `locale` string,
+  `client_version` string,
+  `androidid` string,
+  `region` string
+) PARTITIONED BY (
+  dt string
+)
+ROW FORMAT SERDE 'org.openx.data.jsonserde.JsonSerDe'
+WITH SERDEPROPERTIES (
+  'serialization.format' = '1'
+) LOCATION 's3://my_api_logs/daily/'
+TBLPROPERTIES ('has_encrypted_data'='false');
+```
+
 * struct data type
 
 ```

@@ -98,3 +98,33 @@ tc filter show dev eth0
 # rpm -qf /usr/bin/scp
 openssh-clients-5.3p1-123.el6_9.x86_64
 ```
+
+## 获取占用CPU高：
+
+```
+cat >/opt/kingsoft/CPUUtilization-high-pull.sh<<EOF
+#!/bin/bash
+echo " " >> /data/log/CPUtilization_process.log
+date >> /data/log/CPUtilization_process.log
+ps -eo pcpu,pid,user,args | sort -k1 -r | head -10 >> /data/log/CPUtilization_process.log
+mpstat -P 0 1 10 >> /data/log/CPUtilization_process.log
+sleep 60
+EOF
+
+chmod +x /opt/kingsoft/CPUUtilization-high-pull.sh
+
+echo "*/2 * * * * root /bin/bash /opt/kingsoft/CPUUtilization-high-pull.sh" >> /etc/cron.d/CPUUtilization-high-pull
+```
+
+## 获取占用内存高：
+
+```
+cat >/opt/kingsoft/memory-high-pull.sh<<EOF
+#!/bin/bash
+ps -eo user,%cpu,%mem,rsz,args|sort -rnk4|awk 'BEGIN {printf "%8s\\t%6s\\t%6s\\t%8s\\t%s\\n","USER","%CPU","%MEM","RSZ","COMMAND"}{printf "%8s\\t%6s\\t%6s\\t%8s MB\\t%-12s\\n",$1,$2,$3,$4/1024,$5}'|head -n10 >> /data/log/memory_process.log
+sleep 60
+EOF
+
+chmod +x /opt/kingsoft/memory-high-pull.sh
+echo "*/2 * * * * root /bin/bash /opt/kingsoft/memory-high-pull.sh" >> /etc/cron.d/memory-high-pull
+```

@@ -1,5 +1,3 @@
-
-
 ## Server
 
 * https://shadowsocks.org/en/download/servers.html

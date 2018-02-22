@@ -1,3 +1,14 @@
+## docker
+
+```
+docker pull nimmis/apache-php7
+```
+
+```
+docker run -d -p 8080:80 \
+  -v /var/www/html:/var/www/html \
+  nimmis/apache-php7
+```
 
 ## ProxyPass
 

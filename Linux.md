@@ -1,4 +1,7 @@
 
+## while
+while true; do             ;done
+
 ## awk
 
 ```

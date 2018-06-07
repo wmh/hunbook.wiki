@@ -43,6 +43,8 @@ SELECT * FROM structdata WHERE log_details.trial_time=20;
 ## DynamoDB
 
 * UnmarshalMap - (golang) 如果單一屬性型態不對，可能導致後面其他屬性就不轉了！
+* 沒有 batch update。BatchWriteItem 只能 Put、Delete，且批次內的 key 不能重複
+* Secondary index 非 unique
 
 ## Redshift
 

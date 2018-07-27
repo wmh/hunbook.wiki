@@ -1,4 +1,14 @@
 
+
+## Proxy
+
+```conf
+location /ccapi/ {
+    rewrite ^/ccapi/(.*) /$1 break;
+    proxy_pass https://min-api.cryptocompare.com;
+}
+```
+
 ## Direct Response
 
 ```conf

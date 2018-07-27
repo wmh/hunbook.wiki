@@ -1,6 +1,6 @@
 # Query Builder
 
-- SELECT
+## SELECT
 
 ```php
 // SELECT * FROM mytable LIMIT 20, 10
@@ -24,7 +24,11 @@ $this->db->limit(100);
 $query = $this->db->get();
 ```
 
-- WHERE
+```php
+echo $query->num_rows();
+```
+
+## WHERE
 
 ```php
 $this->db->where('modified_at <', date());
@@ -39,7 +43,7 @@ $array = [
 $this->db->where($array);
 ```
 
-- INSERT
+## INSERT
 
 ```php
 $str = $this->db->insert_string('mytable', [
@@ -55,7 +59,6 @@ $str = $this->db->insert('mytable', [
   'field2' => 'value2',
 ]);
 ```
-
 - UPDATE
 
 ```php
@@ -68,7 +71,6 @@ $this->db->update('mytable');
 $data = array(
         'title' => $title,
         'name' => $name,
-        'date' => $date
 );
 $this->db->where('id', $id);
 $this->db->update('mytable', $data);

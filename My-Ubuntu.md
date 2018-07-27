@@ -1,73 +1,12 @@
-## Devices
-
-### RK3066 (CHUWI V17HD)
-
-* [Download](http://developer.android.com/sdk/index.html) & [Install SDK](http://developer.android.com/sdk/installing/index.html)
-* Edit udev rules (see step #3), the RK3066 Vendor ID is 2207
-* Restart udev (udevadm control --reload-rules)
-* Edit $HOME/.android/adb_usb.ini, add 0x2207 at the end of the file
-* Restart adb server (adb kill-server && adb start-server)
-* Plug & List your device (adb devices)
-
-### mt7601u (MI wifi)
-
-http://bbs.xiaomi.cn/t-10260085
-
-* https://github.com/eywalink/mt7601u
-* `sudo ./miwifi_build.sh`
-* `sudo vim /etc/network/interfaces`
-```
-auto wlxf0b42931c5e9
-iface wlxf0b42931c5e9 inet static
-    address 192.168.2.1
-    netmask 255.255.255.0
-```
-* `sudo service networking restart`
-* `sudo apt-get install isc-dhcp-server`
-* `vim /etc/dhcp/dhcpd.conf`
-```
-subnet 192.168.199.0 netmask 255.255.255.0 {
-   range 192.168.199.10 192.168.199.20;
-   option routers 192.168.199.1;
-   option domain-name-servers 114.114.114.114;
-}
-```
-* `vim /etc/default/isc-dhcp-server`
-```
-INTERFACES="wlxf0b42931c5e9"
-```
-* `service isc-dhcp-server restart`
-* `vim /etc/Wireless/RT2870AP/RT2870AP.dat` # to change ssid/password
-* `sudo ./miwifi_work.sh`
-
-* ubuntu 15.10 method1: http://www.linuxdiyf.com/linux/15469.html
-
-```
-sudo apt-get install bcmwl-kernel-source
-```
-
-<!-- * ubuntu 15.10 method2: http://forum.ubuntu.org.cn/viewtopic.php?f=116&t=474779
-
-```
-http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.3.3-wily/
-注意 连配套的头文件一起下载 安装
-例 下载
-linux-image-4.3.3-040303-generic_4.3.3-040303.201512150130_amd64.deb
-linux-headers-4.3.3-040303_4.3.3-040303.201512150130_all.deb
-linux-headers-4.3.3-040303-generic_4.3.3-040303.201512150130_amd64.deb
-用 dpkg -i 安装
-sudo dpkg -i linux-image-4.3.3*.deb
-sudo dpkg -i linux-headers-4.3.3*.deb
-``` -->
-
-## mi3
-
-* Read-only file system
-```
-mount -o remount,rw /system
-```
-
 ## Ubuntu Release upgrade
+
+### 18.04
+
+* php7 conf for apache2
+```
+sudo a2enmod php7.2
+sudo systemctl restart apache2
+```
 
 ### 16.04
 
@@ -185,4 +124,73 @@ sudo npm install -g uglifyjs json-minify
 + vim /etc/apt/sources.list
 ```
 :%s/us.archive.ubuntu.com/free.nchc.org.tw/g
+```
+
+## Devices
+
+### RK3066 (CHUWI V17HD)
+
+* [Download](http://developer.android.com/sdk/index.html) & [Install SDK](http://developer.android.com/sdk/installing/index.html)
+* Edit udev rules (see step #3), the RK3066 Vendor ID is 2207
+* Restart udev (udevadm control --reload-rules)
+* Edit $HOME/.android/adb_usb.ini, add 0x2207 at the end of the file
+* Restart adb server (adb kill-server && adb start-server)
+* Plug & List your device (adb devices)
+
+### mt7601u (MI wifi)
+
+http://bbs.xiaomi.cn/t-10260085
+
+* https://github.com/eywalink/mt7601u
+* `sudo ./miwifi_build.sh`
+* `sudo vim /etc/network/interfaces`
+```
+auto wlxf0b42931c5e9
+iface wlxf0b42931c5e9 inet static
+    address 192.168.2.1
+    netmask 255.255.255.0
+```
+* `sudo service networking restart`
+* `sudo apt-get install isc-dhcp-server`
+* `vim /etc/dhcp/dhcpd.conf`
+```
+subnet 192.168.199.0 netmask 255.255.255.0 {
+   range 192.168.199.10 192.168.199.20;
+   option routers 192.168.199.1;
+   option domain-name-servers 114.114.114.114;
+}
+```
+* `vim /etc/default/isc-dhcp-server`
+```
+INTERFACES="wlxf0b42931c5e9"
+```
+* `service isc-dhcp-server restart`
+* `vim /etc/Wireless/RT2870AP/RT2870AP.dat` # to change ssid/password
+* `sudo ./miwifi_work.sh`
+
+* ubuntu 15.10 method1: http://www.linuxdiyf.com/linux/15469.html
+
+```
+sudo apt-get install bcmwl-kernel-source
+```
+
+<!-- * ubuntu 15.10 method2: http://forum.ubuntu.org.cn/viewtopic.php?f=116&t=474779
+
+```
+http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.3.3-wily/
+注意 连配套的头文件一起下载 安装
+例 下载
+linux-image-4.3.3-040303-generic_4.3.3-040303.201512150130_amd64.deb
+linux-headers-4.3.3-040303_4.3.3-040303.201512150130_all.deb
+linux-headers-4.3.3-040303-generic_4.3.3-040303.201512150130_amd64.deb
+用 dpkg -i 安装
+sudo dpkg -i linux-image-4.3.3*.deb
+sudo dpkg -i linux-headers-4.3.3*.deb
+``` -->
+
+## mi3
+
+* Read-only file system
+```
+mount -o remount,rw /system
 ```

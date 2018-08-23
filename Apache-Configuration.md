@@ -12,6 +12,14 @@ docker run -d -p 8080:80 \
 
 ## ProxyPass
 
+### Simeple pass
+
+```conf
+SSLProxyEngine on
+ProxyPass /api_demo https://example.ngrok.io/api/demo
+ProxyPassReverse /api_demo https://example.ngrok.io/api/demo
+```
+
 ### Smoothly migrate a website to a new IP address
 
 ```conf

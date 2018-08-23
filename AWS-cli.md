@@ -1,3 +1,11 @@
+## Lambda
+
+```
+aws lambda update-function-code
+  --function-name {account-id}:my_function_1
+  --zip-file fileb://my_function_1.zip
+```
+
 ## EC2
 
 ```

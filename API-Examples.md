@@ -1,3 +1,47 @@
+## Github v4
+
+### Issues
+
+```
+query ListIssues {
+  repository(owner: "wmh", name: "myproject1") {
+    issues(last: 3) {
+      edges {
+        node {
+          id
+        }
+      }
+    }
+  }
+}
+query FindIssue {
+  repository(owner: "wmh", name: "myproject1") {
+    issue(number: 1) {
+      id
+      body
+    }
+  }
+}
+query nodeQuery {
+  node(id: "MDU6SXNzdWUzNTUwMzU1NjY=") {
+    __typename
+  }
+}
+```
+
+```graphql
+mutation AddReactionToIssue {
+  addReaction(input: {subjectId: "MDU6SXNzdWUzNTUwMzU1NjY=", content: HEART}) {
+    clientMutationId
+  }
+}
+mutation removeReaction {
+  removeReaction(input: {subjectId: "MDU6SXNzdWUzNTUwMzU1NjY=", content: HEART}) {
+    clientMutationId
+  }  
+}
+```
+
 ## mandrillapp.com
 
 ```php

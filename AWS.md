@@ -4,6 +4,7 @@
 
 ```
 { $.status = 400 }
+{ $.status = 4* }
 { $.request = "GET /myproject1/v1/storage/presignLogUrl*" }
 { $.request = "* /myproject1/*" }
 { ($.request = "* /myproject1/*") && ($.status = "4*") }

@@ -8,6 +8,9 @@ sudo a2enmod php7.2
 sudo systemctl restart apache2
 ```
 
+* php7 extensions
+  * php7.2-bcmath
+
 ### 16.04
 
 * php7 conf for apache2

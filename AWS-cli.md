@@ -85,6 +85,13 @@ aws --profile myprofile cloudfront get-invalidation --distribution-id EXXXXXXXXX
 
 ## DynamoDB
 
+* Desc & Update
+
+```
+aws dynamodb describe-table --region us-west-2 --table-name My_Log
+aws dynamodb update-table --region us-west-2 --table-name My_Log --provisioned-throughput ReadCapacityUnits=100,WriteCapacityUnits=20
+```
+
 * Query
 
 ```

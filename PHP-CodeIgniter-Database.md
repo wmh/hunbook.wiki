@@ -75,3 +75,11 @@ $data = array(
 $this->db->where('id', $id);
 $this->db->update('mytable', $data);
 ```
+
+## Transaction
+
+```php
+$this->db->trans_start();
+# ...
+$this->db->trans_complete();
+```

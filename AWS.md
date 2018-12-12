@@ -10,6 +10,10 @@
 { ($.request = "* /myproject1/*") && ($.status = "4*") }
 ```
 
+## AWSLogs for docker
+
+* [Pass Credentials to the awslogs Docker Logging Driver on Ubuntu](https://wdullaer.com/blog/2016/02/28/pass-credentials-to-the-awslogs-docker-logging-driver-on-ubuntu/)
+
 ## Athena
 
 * partition
@@ -17,7 +21,7 @@
  * s3 路徑和資料來源都必須要有 partition 的欄位
  * reload: `MSCK REPAIR TABLE table_name`
 
-```
+```sql
 CREATE EXTERNAL TABLE IF NOT EXISTS my_api_log (
   `datetime` timestamp,
   `name` string,
@@ -38,7 +42,7 @@ TBLPROPERTIES ('has_encrypted_data'='false');
 
 * struct data type
 
-```
+```sql
 CREATE EXTERNAL TABLE IF NOT EXISTS default.structdata (
   name string, androidid int, mcc int, log_details struct<uid:string,invite_code:string,register_time:int,trial_quota:int,trial_time:int,gained_quota:int,gained_time:int,invited_user:int,invited_user_gained:int,last_signin_date:string,signin_days:int,signin_points:array<int>,longest_signin_days:int>
 )
@@ -48,7 +52,7 @@ WITH SERDEPROPERTIES (
 ) LOCATION 's3://paramaplab1/json/'
 ```
 
-```
+```sql
 SELECT * FROM structdata WHERE log_details.trial_time=20;
 ```
 
@@ -57,6 +61,34 @@ SELECT * FROM structdata WHERE log_details.trial_time=20;
 * UnmarshalMap - (golang) 如果單一屬性型態不對，可能導致後面其他屬性就不轉了！
 * 沒有 batch update。BatchWriteItem 只能 Put、Delete，且批次內的 key 不能重複
 * Secondary index 非 unique
+
+### Local DynamoDB
+
+```
+docker pull amazon/dynamodb-local
+```
+
+* 執行時需要用 `-shareDB`，這樣才能不分 region 共用
+
+```
+docker run -p 8000:8000 amazon/dynamodb-local -jar DynamoDBLocal.jar -inMemory -sharedDb
+```
+
+* 3rd party GUI
+
+```sh
+npm install dynamodb-admin -g
+export DYNAMO_ENDPOINT=http://localhost:8000
+dynamodb-admin
+```
+
+* NodeJS
+
+```js
+AWS.config.update({
+    endpoint: 'http://localhost:8000',
+});
+```
 
 ## Redshift
 

@@ -48,6 +48,7 @@ apt-get install meld
 ```
 
 ```
+apt install fcitx fcitx-chewing
 apt install libjpeg62 # CoR
 apt install fcitx-anthy # japanese input
 ```

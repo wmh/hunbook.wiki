@@ -1,4 +1,10 @@
 
+## Harddisk
+
+```
+smartctl -H /dev/sda
+```
+
 ## while
 while true; do             ;done
 

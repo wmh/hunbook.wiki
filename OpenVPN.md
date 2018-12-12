@@ -7,7 +7,7 @@
 net.ipv4.ip_forward=1
 ```
 
-* iptables
+## iptables
 
 ```
 iptables -I FORWARD -i tun+ -o eth0 -j ACCEPT
@@ -76,4 +76,18 @@ COMMIT
 -A OUTPUT -s 192.168.0.0/16 -p udp -j DROP
 COMMIT
 # Completed on Fri Jul  7 06:26:20 2017
+```
+
+### ndpi-netfilter
+
+* https://github.com/betolj/ndpi-netfilter
+
+```
+-A OUTPUT -m ndpi --bittorrent  -j DROP
+-A OUTPUT -m ndpi --filetopia  -j DROP
+-A OUTPUT -m ndpi --fasttrack  -j DROP
+-A OUTPUT -m ndpi --bittorrent  -j DROP
+-A OUTPUT -m ndpi --gnutella  -j DROP
+-A OUTPUT -m ndpi --edonkey  -j DROP
+-A OUTPUT -m ndpi --thunder  -j DROP
 ```

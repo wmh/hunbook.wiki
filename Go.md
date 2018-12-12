@@ -18,3 +18,16 @@ export GOROOT_BOOTSTRAP=$GOROOT
 gvm install go1.9.7
 gvm use go1.9.7
 ```
+
+## Gin
+
+* Disable routing log
+
+```go
+gin.DefaultWriter = ioutil.Discard // (1) it works perfect!
+```
+
+```go
+r := gin.New()						// (2) this works the same way!!
+r.Use(gin.Recovery())
+```

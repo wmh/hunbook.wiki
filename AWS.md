@@ -1,3 +1,27 @@
+## CloudWatch Logs Insights
+
+* count
+
+```
+stats count(*) by bin(min)
+```
+
+```
+stats count(*) as cnt by fsym, tsym, exchange
+| sort cnt desc
+```
+
+* filter
+
+```
+stats count(*) by bin(min)
+| filter fsym="BNB"
+```
+
+```
+stats count(tag ispresent), count(*) by bin(1h)
+```
+
 ## CloudWatch Logs
 
 * filter syntax

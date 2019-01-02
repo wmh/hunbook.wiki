@@ -1,3 +1,16 @@
+## Logs
+
+```sh
+aws logs create-export-task \
+  --profile my-app-1 \
+  --task-name "mylog-stdout-2018-12-10" \
+  --log-group-name "/logs/mylog/stdout" \
+  --from 1544400000000 \
+  --to 1544486399999 \
+  --destination "my-bucket" \
+  --destination-prefix "myapp/api_logs"
+```
+
 ## Lambda
 
 ```

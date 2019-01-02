@@ -1,3 +1,12 @@
+## Softwares
+
+* wine wechat/QQ/baidu pan
+  * [wine](https://www.lulinux.com/archives/1319)
+  * [wechat](https://www.itread01.com/content/1542565772.html)
+* Graphics
+  * [nomacs | Image Lounge](https://nomacs.org/)
+  * [Pinta](https://pinta-project.com/pintaproject/pinta/)
+ 
 ## Ubuntu Release upgrade
 
 ### 18.04
@@ -66,45 +75,6 @@ sudo npm install -g grunt-cli
 sudo npm install -g jshint
 sudo npm install -g uglifyjs json-minify
 ```
-
-### atom
-
-* packages
-  * activate-power-mode
-    * ctrl-alt-o
-  * atom-autocomplete-php
-  * atom-beautify
-    * ctrl-alt-b
-    * PHP-CS-Fixer
-      * ctrl-super-s
-  * atom-ternjs
-  * case-conversion
-    * ctrl-k ctrl-u ToUpperCase
-    * ctrl-k ctrl-l ToLowerCase
-  * editorconfig
-  * file-icons
-  * git-blame
-  * go-plus
-  * gp-rename
-  * language-babel
-  * last-cursor-position
-    * alt--
-    * alt-_
-  * linter
-  * linter-jshint
-  * linter-php
-  * minimap
-  * markdown-preview
-    * ctrl-shift-m
-  * merge-conflicts
-  * nginx
-  * sort-lines
-    * F5
-  * split-diff
-
-* https://github.com/FriendsOfPHP/PHP-CS-Fixer
-* ```go get -v github.com/redefiance/go-find-references```
-
 
 ## G530
 

@@ -1,4 +1,17 @@
 
+## docker build-env
+
+```sh
+FROM golang:alpine AS myapp-build-env
+WORKDIR /go
+ADD . /go/src/example.com/myapp
+ENV GOPATH=/go
+RUN go version
+RUN apk add git && \
+    cd /go/src/example.com/myapp && \
+    GO111MODULE=on CGO_ENABLED=0 GOOS=linux GOARCH=amd64  go build -o myapp
+```
+
 ## Godep
 
 ```shell

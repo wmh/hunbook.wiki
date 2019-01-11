@@ -6,7 +6,11 @@
 * Graphics
   * [nomacs | Image Lounge](https://nomacs.org/)
   * [Pinta](https://pinta-project.com/pintaproject/pinta/)
- 
+* CAD
+  * [DraftSight](https://www.3ds.com/products-services/draftsight-cad-software/)
+* Office
+  * [WPS Office for Linux](http://wps-community.org/)
+
 ## Ubuntu Release upgrade
 
 ### 18.04

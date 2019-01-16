@@ -1,0 +1,18 @@
+site_name: hunbook
+nav:
+  - Home: index.md
+  - PHP:
+    - CodeIgniter:
+      - Database: PHP-CodeIgniter-Database.md
+      - Initial-Modifications: PHP-CodeIgniter-Initial-Modifications.md
+      - System-Modifications: PHP-CodeIgniter-System-Modifications.md
+    - common: PHP.md
+    - activemq: PHP-activemq.md
+    - medoo: PHP-medoo.md
+    - SCWS: PHP-SCWS.md
+    - solr: PHP-solr.md
+    - SpeedTest: PHP-SpeedTest.md
+    - stdin: PHP-stdin.md
+    - Upgrades: PHP-Upgrades.md
+  - Others:
+    - Phaser3: Phaser3.md

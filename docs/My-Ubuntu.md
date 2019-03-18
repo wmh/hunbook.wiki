@@ -17,6 +17,7 @@
 
 * php7 conf for apache2
 ```
+sudo apt install libapache2-mod-php7.2
 sudo a2enmod php7.2
 sudo systemctl restart apache2
 ```

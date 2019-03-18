@@ -1,11 +1,11 @@
 
-```
-~/.composer/vendor/bin/phpcs --standard=PHPCompatibility --extensions=php,inc,phtml .
+```sh
+~/.composer/vendor/bin/phpcs -s --standard=PHPCompatibility --extensions=php,inc,phtml .
 ```
 
 ## preg_replace() - /e modifier is deprecated since PHP 5.5 and removed since PHP 7.0
 
-```
+```php
 // php5
 function camelize($word) {
    return preg_replace('/(^|_)([a-z])/e', 'strtoupper("\\2")', $word);
@@ -21,7 +21,7 @@ function camelize($word) {
 echo camelize("_hello _world _123 _abc"), "\n\n";
 ```
 
-```
+```php
 $str = '&#x00040'; // @
 
 if (PHP_VERSION < 7) {
@@ -37,24 +37,30 @@ echo $result, "\n";
 
 ## Indirect access to variables, properties and methods will be evaluated strictly in left-to-right order since PHP 7.0
 
-```
+```php
 // php5
 return $this->smarty->registered_plugins[$plugin_type][$tag][0][0]->$function[1]($new_args, $this);
-```
 
-```
 // php7
 return $this->smarty->registered_plugins[$plugin_type][$tag][0][0]->{$function[1]}($new_args, $this);
 ```
 
+```php
+// php5
+$$setting['variable'] = $setting['value'];
+
+// php7
+${$setting['variable']} = $setting['value'];
+```
+
 ## The behaviour of hexadecimal numeric strings was inconsistent prior to PHP 7 and support has been removed in PHP 7.
 
-```
+```php
 // php5
 '0x42'
 ```
 
-```
+```php
 // php7
 0x42
 ```

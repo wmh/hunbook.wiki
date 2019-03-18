@@ -10,3 +10,7 @@
 * [Go Concurrency Patterns](https://talks.golang.org/2012/concurrency.slide)
 * [Advanced Go Concurrency Patterns](https://blog.golang.org/advanced-go-concurrency-patterns)
 * [Go Concurrency Patterns: Pipelines and cancellation](https://blog.golang.org/pipelines)
+
+## Backend
+
+* [Backend Handbook | Imarc’s Coding Standards & Best Practices](https://handbook.imarc.com/backend)

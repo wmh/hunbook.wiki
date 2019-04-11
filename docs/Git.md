@@ -21,3 +21,15 @@ git tag -d old
 git push origin :refs/tags/old
 git push --tags
 ```
+
+## combine
+
+```
+git rebase -i <commit_id_before_pick>
+```
+
+```
+pick ...
+squash ...
+squash ...
+```

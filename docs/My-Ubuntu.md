@@ -6,6 +6,8 @@
 * Graphics
   * [nomacs | Image Lounge](https://nomacs.org/)
   * [Pinta](https://pinta-project.com/pintaproject/pinta/)
+* Chart
+  * [Edraw Max](https://www.edrawsoft.com/download-edrawmax-linux.php)
 * CAD
   * [DraftSight](https://www.3ds.com/products-services/draftsight-cad-software/)
 * Office

@@ -1,3 +1,64 @@
+## Dump
+
+* `--no-data` - schema only
+
+```sh
+/usr/bin/mysqldump database_name --lock-tables=FALSE --column-statistics=0 --no-data --dump-date=false 
+```
+
+## MySQL 8.0 docker
+
+```sh
+docker pull mysql:8.0
+```
+
+* 跑 mysql docker
+
+```sh
+docker run --name mysql8 \
+    --restart unless-stopped \
+    -e MYSQL_ROOT_PASSWORD=changeit \
+    -v mysql8-data:/var/lib/mysql \
+    -p 3306:3306 \
+    -d \
+    mysql:8.0
+```
+
+* **MySQL 8 docker 跑起來後大約要等十幾秒鐘後才能連線**
+
+```sh
+mysql -h 127.0.0.1 -P 3306 -u root -p
+```
+
+## Timezone
+
+**Client 要明確表示自己的時區，Date/Time/Timestamp 才會正確顯示及處理**
+
+### mysql client
+
+```sql
+SET time_zone='+08:00'
+```
+
+### phpmyadmin
+
+```php
+$cfg['Servers'][$i]['SessionTimeZone'] = '+08:00';
+```
+
+### sqlx - golang
+
+* go 比較特別，內部都是 UTC 時間，作為 Client 時，要表明自己為 UTC 時間
+
+```go
+const dsn = "root@tcp(localhost:3306)/test?parseTime=true&time_zone=%27%2B00:00%27"
+```
+
+or
+
+```go
+db.MustExec(`SET time_zone='+00:00'`)
+```
 
 ## 5.7 root without password
 

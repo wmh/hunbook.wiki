@@ -1,5 +1,7 @@
 ## Softwares
 
+* Chinese
+  * [fcitx + chewing](https://gist.github.com/tanyuan/c0d4ee15cf0c9c93da28cc1cf0ff87b3)
 * wine wechat/QQ/baidu pan
   * [wine](https://www.lulinux.com/archives/1319)
   * [wechat](https://www.itread01.com/content/1542565772.html)
@@ -108,6 +110,10 @@ sudo npm install -g uglifyjs json-minify
 ```
 
 ## Devices
+
+### rtl8812au (TP-Link Archer T2U Plus)
+
+* [aircrack-ng rtl8812au repo on GitHub](https://github.com/aircrack-ng/rtl8812au)
 
 ### RK3066 (CHUWI V17HD)
 

@@ -11,9 +11,10 @@
 * Chart
   * [Edraw Max](https://www.edrawsoft.com/download-edrawmax-linux.php)
 * CAD
-  * [DraftSight](https://www.3ds.com/products-services/draftsight-cad-software/)
+  * [LibreCAD](https://librecad.org/)
 * Office
   * [WPS Office for Linux](http://wps-community.org/)
+  * [Symbol fonts](https://github.com/IamDH4/ttf-wps-fonts)
 
 ## Ubuntu Release upgrade
 

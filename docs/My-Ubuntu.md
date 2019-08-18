@@ -16,6 +16,8 @@
 * Office
   * [WPS Office for Linux](http://wps-community.org/)
   * [Symbol fonts](https://github.com/IamDH4/ttf-wps-fonts)
+* VPN
+  * [OpenFortiGUI](https://github.com/theinvisible/openfortigui)
 
 ## Ubuntu Release upgrade
 

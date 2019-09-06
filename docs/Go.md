@@ -28,8 +28,8 @@ godep save
 gvm install go1.4.3 -B
 gvm use go1.4.3
 export GOROOT_BOOTSTRAP=$GOROOT
-gvm install go1.9.7
-gvm use go1.9.7
+gvm install go1.12.9
+gvm use go1.12.9
 ```
 
 ## Gin

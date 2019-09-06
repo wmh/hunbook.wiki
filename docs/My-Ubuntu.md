@@ -2,6 +2,9 @@
 
 * Chinese
   * [fcitx + chewing](https://gist.github.com/tanyuan/c0d4ee15cf0c9c93da28cc1cf0ff87b3)
+  * Ubuntu 19.04：
+    * 選 fctix，把系統的其他輸入法移除，直接用 fctix conf 視窗設定。
+    * vscode 要從官網下載安裝、把 ctrl + space 的其他設定移除。
 * wine wechat/QQ/baidu pan
   * [wine](https://www.lulinux.com/archives/1319)
   * [wechat](https://www.itread01.com/content/1542565772.html)

@@ -1,5 +1,21 @@
 
 
+## php7.2-fpm
+
+```conf
+location ~ [^/]\.php(/|$) {
+    fastcgi_split_path_info ^(.+?\.php)(/.*)$;
+    set $path_info $fastcgi_path_info;
+    fastcgi_param PATH_INFO $path_info;
+    fastcgi_param XBTW_RUNTIME_ENVIRONMENT dev;
+    fastcgi_param RUNTIME_ENVIRONMENT dev;
+
+    include snippets/fastcgi-php.conf;
+    fastcgi_pass unix:/var/run/php/php7.2-fpm.sock;
+}
+```
+
+
 ## Proxy
 
 ```conf

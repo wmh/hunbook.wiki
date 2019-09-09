@@ -26,3 +26,17 @@ apt install rsync composer
 export RSYNC_PASSWORD=rsync_password_here
 rsync -rltzuv subdir www@127.0.0.2::www/
 ```
+
+## cli
+
+```
+http://localhost:8080/cli
+```
+
+```
+# install plugin
+java -jar jenkins-cli.jar -s http://127.0.0.1:8080/ -auth <user>:<pass> install-plugin http://somewhere/git-parameter.hpi
+
+# restart
+java -jar jenkins-cli.jar -s http://127.0.0.1:8080/ -auth <user>:<pass> restart
+```

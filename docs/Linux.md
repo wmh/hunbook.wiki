@@ -1,3 +1,21 @@
+## SSH
+
+* reverse ssh tunnel
+
+```sh
+# reverse tunnel remote_port:localhost:local_port
+ssh -NfR 3128:localhost:3128 rdp
+```
+
+```conf
+# /etc/wgetrc
+use_proxy = on
+http_proxy = http://localhost:3128/
+https_proxy = http://localhost:3128/
+
+# /etc/apt/apt.conf
+Acquire::http::Proxy "http://localhost:3128";
+```
 
 ## Harddisk
 

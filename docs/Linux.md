@@ -15,6 +15,14 @@ https_proxy = http://localhost:3128/
 
 # /etc/apt/apt.conf
 Acquire::http::Proxy "http://localhost:3128";
+
+# /etc/systemd/system/docker.service.d/https-proxy.conf
+[Service]
+Environment="HTTPS_PROXY=http://127.0.0.1:3128/" "HTTP_PROXY=http://127.0.0.1:3128/"
+
+# npm
+npm config set proxy http://localhost:3128/
+npm config set https-proxy http://localhost:3128/
 ```
 
 ## Harddisk

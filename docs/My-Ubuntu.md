@@ -22,6 +22,23 @@
 * VPN
   * [OpenFortiGUI](https://github.com/theinvisible/openfortigui)
 
+## Virtual cam
+
+```
+reboot
+modinfo videodev
+modinfo v4l2loopback
+
+modprobe -r v4l2loopback
+modprobe videodev 
+modprobe v4l2loopback video_nr=1 card_label="Virtual cam" exclusive_caps=1
+insmod /lib/modules/5.0.0-29-generic/updates/dkms/v4l2loopback.ko exclusive_caps=1 devices=1 video_nr=2
+
+depmod -a
+
+ffmpeg -loop 1 -re -i /root/girl.jpg -f v4l2 -vcodec rawvideo -pix_fmt yuv420p /dev/video1
+```
+
 ## Ubuntu Release upgrade
 
 ### 18.04

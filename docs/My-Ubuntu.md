@@ -24,13 +24,24 @@
 
 ## Virtual cam
 
+
+```sh
+apt-get install module-assistant
+m-a prepare
+m-a update
+m-a a-i v4l2loopback
+cd /usr/src
+dpkg -i v4l2loopback-modules-5.0.0-32-generic_0.12.1-1_amd64.deb
+
+```
+
 ```
 reboot
 modinfo videodev
 modinfo v4l2loopback
 
 modprobe -r v4l2loopback
-modprobe videodev 
+modprobe videodev
 modprobe v4l2loopback video_nr=1 card_label="Virtual cam" exclusive_caps=1
 insmod /lib/modules/5.0.0-29-generic/updates/dkms/v4l2loopback.ko exclusive_caps=1 devices=1 video_nr=2
 

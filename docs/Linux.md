@@ -23,6 +23,10 @@ Environment="HTTPS_PROXY=http://127.0.0.1:3128/" "HTTP_PROXY=http://127.0.0.1:31
 # npm
 npm config set proxy http://localhost:3128/
 npm config set https-proxy http://localhost:3128/
+
+## snap
+sudo snap set system proxy.http="http://127.0.0.1:3128/"
+sudo snap set system proxy.https="http://127.0.0.1:3128/"
 ```
 
 ## Harddisk

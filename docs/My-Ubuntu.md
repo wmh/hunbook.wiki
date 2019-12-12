@@ -24,6 +24,10 @@
 
 ## Virtual cam
 
+* [Virtual camera support](https://github.com/webcamoid/webcamoid/wiki/Virtual-camera-support)
+* [akvcam, virtual camera for Linux](https://github.com/webcamoid/akvcam.git)
+
+## Virtual cam - v4l2loopback not working on google chrome
 
 ```sh
 apt-get install module-assistant
@@ -32,7 +36,6 @@ m-a update
 m-a a-i v4l2loopback
 cd /usr/src
 dpkg -i v4l2loopback-modules-5.0.0-32-generic_0.12.1-1_amd64.deb
-
 ```
 
 ```
@@ -44,6 +47,7 @@ modprobe -r v4l2loopback
 modprobe videodev
 modprobe v4l2loopback video_nr=1 card_label="Virtual cam" exclusive_caps=1
 insmod /lib/modules/5.0.0-29-generic/updates/dkms/v4l2loopback.ko exclusive_caps=1 devices=1 video_nr=2
+insmod /usr/lib/modules/5.3.0-24-generic/updates/dkms/v4l2loopback.ko exclusive_caps=1 devices=1 video_nr=2
 
 depmod -a
 

@@ -8,6 +8,10 @@ ssh -NfR 3128:localhost:3128 rdp
 ```
 
 ```conf
+# system
+export HTTP_PROXY="http://localhost:3128/"
+export HTTPS_PROXY="http://localhost:3128/"
+
 # /etc/wgetrc
 use_proxy = on
 http_proxy = http://localhost:3128/

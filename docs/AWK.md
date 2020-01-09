@@ -1,0 +1,27 @@
+
+## Top API list from nginx log
+
+
+```sh
+# remove querystring
+cat access.log | awk '{split($0, a, "?| "); print a[7]}' | sort | uniq -c | sort -n -r | head -n 10
+
+# 5xx
+cat access.log | grep 'HTTP/1.1" 5' |awk '{split($0, a, "?| "); print a[7]}' | sort | uniq -c | sort -n -r | head -n 10
+
+# 4xx by minute
+cat access.log | grep 'HTTP/1.1" 499' | awk '{print $4}' | awk '{split($0, a, ":"); print a[2]a[3]}' | awk '{arr[$1]+=1} END {for (i in arr) {print arr[i], i}}' | sort -n -r | head -n 10
+```
+
+## Sum response time by API
+
+```
+log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
+                  '$status $body_bytes_sent $upstream_response_time '
+                  '$upstream_connect_time $upstream_header_time "$http_referer" '
+                  '"$http_user_agent" "$http_x_forwarded_for"';
+```
+
+```sh
+cat vapi_access.log | grep -v '\- \- \-' | awk '{print $11, $7}' | awk '{split($0, a, "?"); print a[0], a[1]}' | awk '{arr[$2]+=$1} END {for (i in arr) {print arr[i], i}}' | sort -n -r | head -n 10
+```

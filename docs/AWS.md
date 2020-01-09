@@ -40,6 +40,12 @@ stats count(tag ispresent), count(*) by bin(1h)
 
 ## Athena
 
+* Settings
+  * Query result location: s3://your-bucket-name/athena/query-results-bucket/
+* Create Table
+  * from S3 bucket data
+  *
+
 * partition
  * 可節省掃描的資料容量（省錢）
  * s3 路徑和資料來源都必須要有 partition 的欄位

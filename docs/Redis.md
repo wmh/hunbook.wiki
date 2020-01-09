@@ -15,21 +15,23 @@ redis-cli --scan --pattern benchmark* | xargs -L 1 redis-cli del  # for cluster
 ## start single instance
 
 ```sh
+export REDIS_PASSWD=YOUR_REDIS_PASSWD
 export PORT=7000
 docker run --name "redis-$PORT" -d \
     --net=host \
     -v "/data/redis/$PORT":/data \
     redis --appendonly yes \
           --cluster-enabled yes \
-          --requirepass YOUR_REDIS_PASSWD \
-          --masterauth YOUR_REDIS_PASSWD \
+          --requirepass $REDIS_PASSWD \
+          --masterauth $REDIS_PASSWD \
           --port $PORT
 ```
 
 ## enable cluster: dev3
 
 ```sh
-redis-cli5 -a YOUR_REDIS_PASSWD --cluster create \
+redis-cli --cluster create \
+    -a $REDIS_PASSWD \
     127.0.0.1:7000 127.0.0.1:7001 \
     127.0.0.1:7002 127.0.0.1:7003 \
     127.0.0.1:7004 127.0.0.1:7005 \
@@ -41,7 +43,7 @@ redis-cli5 -a YOUR_REDIS_PASSWD --cluster create \
 ### 3->1
 
 ```sh
-redis-cli5 -a YOUR_REDIS_PASSWD -h 127.0.0.1 -p 7000 cluster nodes
+redis-cli -a $REDIS_PASSWD -h 127.0.0.1 -p 7000 cluster nodes
 ```
 
 0000000000000000000000000000000000000000 127.0.0.1:7000@17000 myself,master - 0 1575267903000 1 connected 0-5460
@@ -56,15 +58,15 @@ export RCNODE1=0000000000000000000000000000000000000000
 export RCNODE2=1111111111111111111111111111111111111111
 export RCNODE3=2222222222222222222222222222222222222222
 
-redis-cli5 -a YOUR_REDIS_PASSWD --cluster reshard 127.0.0.1:7000 --cluster-from $RCNODE2 \
+redis-cli -a $REDIS_PASSWD --cluster reshard 127.0.0.1:7000 --cluster-from $RCNODE2 \
     --cluster-to $RCNODE1 --cluster-slots 5462 --cluster-yes
 
-redis-cli5 -a YOUR_REDIS_PASSWD -h 127.0.0.1 -p 7000 -a YOUR_REDIS_PASSWD -c cluster slots # 停一下看看
+redis-cli -a $REDIS_PASSWD -h 127.0.0.1 -p 7000 -a $REDIS_PASSWD -c cluster slots # check
 
-redis-cli5 -a YOUR_REDIS_PASSWD --cluster reshard 127.0.0.1:7000 --cluster-from $RCNODE3 \
+redis-cli -a $REDIS_PASSWD --cluster reshard 127.0.0.1:7000 --cluster-from $RCNODE3 \
     --cluster-to $RCNODE1 --cluster-slots 5461 --cluster-yes
 
-redis-cli5 -a YOUR_REDIS_PASSWD -h 127.0.0.1 -p 7000 -a YOUR_REDIS_PASSWD -c cluster slots # 檢查
+redis-cli -a $REDIS_PASSWD -h 127.0.0.1 -p 7000 -a $REDIS_PASSWD -c cluster slots # check
 ```
 
 ### copy
@@ -77,13 +79,13 @@ docker start 04
 ### 1->3
 
 ```sh
-redis-cli5 -a YOUR_REDIS_PASSWD --cluster reshard 127.0.0.1:7000 --cluster-from $RCNODE1 \
+redis-cli -a $REDIS_PASSWD --cluster reshard 127.0.0.1:7000 --cluster-from $RCNODE1 \
     --cluster-to $RCNODE2 --cluster-slots 5461 --cluster-yes
 
-redis-cli5 -a YOUR_REDIS_PASSWD -h 127.0.0.1 -p 7000 -c cluster slots # check
+redis-cli -a $REDIS_PASSWD -h 127.0.0.1 -p 7000 -c cluster slots # check
 
-redis-cli5 -a YOUR_REDIS_PASSWD --cluster reshard 127.0.0.1:7000 --cluster-from $RCNODE1 \
+redis-cli -a $REDIS_PASSWD --cluster reshard 127.0.0.1:7000 --cluster-from $RCNODE1 \
     --cluster-to $RCNODE3 --cluster-slots 5461 --cluster-yes
 
-redis-cli5 -a YOUR_REDIS_PASSWD -h 127.0.0.1 -p 7000 -c cluster slots # check
+redis-cli -a $REDIS_PASSWD -h 127.0.0.1 -p 7000 -c cluster slots # check
 ```

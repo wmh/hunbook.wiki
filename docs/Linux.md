@@ -5,6 +5,9 @@
 ```sh
 # reverse tunnel remote_port:localhost:local_port
 ssh -NfR 3128:localhost:3128 rdp
+
+# 把自己的 2222 port 給 remote 3333，在 remote 用 3333 等於連到自己的 2222
+ssh -NfR 3333:localhost:2222 remote
 ```
 
 ```conf

@@ -25,6 +25,18 @@ location /ccapi/ {
 }
 ```
 
+* zimg
+
+```conf
+location ~ "^/([0-9a-f]{32})_(80|150|200)x(80|150|200)(.jpg|.png|.gif)?" {
+    proxy_pass http://127.0.0.1:9869/$1?w=$2&h=$3;
+}
+
+location ~ "^/([0-9a-f]{32})(/?)(.*)" {
+    proxy_pass http://127.0.0.1:9869/$1;
+}
+```
+
 ## Direct Response
 
 ```conf

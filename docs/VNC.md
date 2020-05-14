@@ -3,6 +3,7 @@
 * ubuntu 19.10
     * 需要先手動跑一次 `/usr/bin/fcitx-autostart &`
     * 才能 `vncserver -localhost no`
+    * 或是 `sudo -u {user} vncserver -localhost no`
 
 * `~/.vnc/xstartup`
 

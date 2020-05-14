@@ -9,8 +9,15 @@ cat access.log | awk '{split($0, a, "?| "); print a[7]}' | sort | uniq -c | sort
 # 5xx
 cat access.log | grep 'HTTP/1.1" 5' |awk '{split($0, a, "?| "); print a[7]}' | sort | uniq -c | sort -n -r | head -n 10
 
+# 4xx statistics
+cat access.log | grep 'HTTP/1.1" 499' | awk '{split($0, a, "?| "); print a[7]}' | sort | uniq -c | sort -n -r | head -n 10
+
 # 4xx by minute
 cat access.log | grep 'HTTP/1.1" 499' | awk '{print $4}' | awk '{split($0, a, ":"); print a[2]a[3]}' | awk '{arr[$1]+=1} END {for (i in arr) {print arr[i], i}}' | sort -n -r | head -n 10
+
+# top ip
+cat access.log | awk '{print $1}' | sort | uniq -c | sort -n -r | head -n 10
+
 ```
 
 ## Sum response time by API

@@ -10,7 +10,7 @@
   * [wechat](https://www.itread01.com/content/1542565772.html)
 * Graphics
   * [nomacs | Image Lounge](https://nomacs.org/)
-  * kolourpaint
+  * gnome-paint
   * [Pinta](https://pinta-project.com/pintaproject/pinta/)
 * Chart
   * [Edraw Max](https://www.edrawsoft.com/download-edrawmax-linux.php)

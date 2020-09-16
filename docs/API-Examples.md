@@ -1,3 +1,9 @@
+## Crowdin
+
+```
+https://crowdin.com/api/v2/languages
+```
+
 ## Github v4
 
 ### Issues
@@ -38,7 +44,7 @@ mutation AddReactionToIssue {
 mutation removeReaction {
   removeReaction(input: {subjectId: "MDU6SXNzdWUzNTUwMzU1NjY=", content: HEART}) {
     clientMutationId
-  }  
+  }
 }
 ```
 

@@ -47,6 +47,15 @@ curl -i -u username:password https://api.github.com/users/wmh
 curl -XPUT -H "Content-type: image/png" -T file.png {{presignedURL}}
 ```
 
+* json body
+
+```sh
+curl --header "Content-Type: application/json" \
+  --request POST \
+  --data '{"username":"xyz","password":"xyz"}' \
+  http://localhost:3000/api/login
+```
+
 ## wget
 
 * 直接使用 header 提供的檔名存檔

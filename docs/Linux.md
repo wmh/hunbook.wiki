@@ -31,9 +31,24 @@ Environment="HTTPS_PROXY=http://127.0.0.1:3128/" "HTTP_PROXY=http://127.0.0.1:31
 npm config set proxy http://localhost:3128/
 npm config set https-proxy http://localhost:3128/
 
-## snap
+# snap
 sudo snap set system proxy.http="http://127.0.0.1:3128/"
 sudo snap set system proxy.https="http://127.0.0.1:3128/"
+
+# /etc/maven/settings.xml
+<proxies>
+  <proxy>
+    <id>dev-proxy</id>
+    <active>true</active>
+    <protocol>http</protocol>
+    <username></username>
+    <password></password>
+    <host>host</host>
+    <port>port</port>
+    <nonProxyHosts>ignore1.example.com|ignore2.example.com</nonProxyHosts>
+  </proxy>
+</proxies>
+
 ```
 
 ## Harddisk

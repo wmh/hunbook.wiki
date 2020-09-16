@@ -1,4 +1,11 @@
 
+## build
+
+```
+sudo apt-get update
+sudo apt-get install libpcre3 libpcre3-dev
+sudo apt-get install zlib1g-dev
+```
 
 ## php7.2-fpm
 
@@ -14,7 +21,6 @@ location ~ [^/]\.php(/|$) {
     fastcgi_pass unix:/var/run/php/php7.2-fpm.sock;
 }
 ```
-
 
 ## Proxy
 

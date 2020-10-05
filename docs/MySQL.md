@@ -1,9 +1,17 @@
+## Enable query log
+
+```
+SET global general_log_file='/tmp/mysql-query.log';
+SET global log_output = 'file';
+SET global general_log = on;
+```
+
 ## Dump
 
 * `--no-data` - schema only
 
 ```sh
-/usr/bin/mysqldump database_name --lock-tables=FALSE --column-statistics=0 --no-data --dump-date=false 
+/usr/bin/mysqldump database_name --lock-tables=FALSE --column-statistics=0 --no-data --dump-date=false
 ```
 
 ## MySQL 8.0 docker

@@ -1,4 +1,11 @@
 
+## Copy data
+
+```sh
+redis-remote get     k1       | xargs redis-cli -h 127.0.0.1 -p 7000 -c set  k1
+redis-remote hgetall hKey:123 | xargs redis-cli -h 127.0.0.1 -p 7000 -c hset hKey:123
+```
+
 ## batch del
 
 ```sh

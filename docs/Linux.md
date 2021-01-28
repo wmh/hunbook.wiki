@@ -104,6 +104,13 @@ sed 's/{OLD}/{NEW}/g' myfile
 
 ## misc
 
+* date
+
+``` sh
+$ date -d '1 day ago' +%Y-%m-%d__%H:%M:%S__%T
+2021-01-01__10:01:57__10:01:57
+```
+
 * alternatives
 ```
 sudo update-alternatives --config java

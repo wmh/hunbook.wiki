@@ -104,6 +104,12 @@ sed 's/{OLD}/{NEW}/g' myfile
 
 ## misc
 
+* terminal title
+
+```sh
+printf '\033]2;My Title!!\a'
+```
+
 * date
 
 ``` sh

@@ -1,4 +1,57 @@
 
+## vod
+
+```sh
+cd /tmp
+git clone https://github.com/nytimes/nginx-vod-module-docker.git
+mv examples /data/vod
+```
+
+```sh
+docker pull nytimes/nginx-vod-module
+
+cd /data/vod
+docker run -d -p 8030:80 \
+    -v $PWD/videos:/opt/static/videos \
+    -v $PWD/nginx.conf:/usr/local/nginx/conf/nginx.conf \
+    nytimes/nginx-vod-module
+```
+
+# nginx reverse proxy
+
+```conf
+# /etc/nginx/sites-enabled/https.conf
+upstream vod {
+  server 127.0.0.1:8030;
+}
+
+server {
+    ...
+    location /hls/ {
+        proxy_connect_timeout 20s;
+        proxy_send_timeout    20s;
+        proxy_read_timeout    20s;
+        proxy_pass   http://vod/hls/;
+        proxy_redirect off;
+    }
+    location /dash/ {
+        proxy_connect_timeout 20s;
+        proxy_send_timeout    20s;
+        proxy_read_timeout    20s;
+        proxy_pass   http://vod/dash/;
+        proxy_redirect off;
+    }
+    location /thumb/ {
+        proxy_connect_timeout 20s;
+        proxy_send_timeout    20s;
+        proxy_read_timeout    20s;
+        proxy_pass   http://vod/thumb/;
+        proxy_redirect off;
+    }
+    ...
+}
+```
+
 ## log response body
 
 ```sh

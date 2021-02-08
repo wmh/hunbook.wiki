@@ -5,6 +5,8 @@
 cd /tmp
 git clone https://github.com/nytimes/nginx-vod-module-docker.git
 mv examples /data/vod
+
+vim example
 ```
 
 ```sh

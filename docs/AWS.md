@@ -1,3 +1,61 @@
+
+## CloudFormation
+
+* dynamodb 一次添加多個新表 >> ok
+* dynamodb 一次添加多個舊表的索引 >> 不行，得一個個索引分次建立
+* template 與實際資源不一致時，例如建表但表已存在 >> 需要從 AWS Console 匯入完整 template
+
+```sh
+# deploy
+aws --profile dev cloudformation deploy \
+  --template res.yml \
+  --stack-name myproject-dev \
+  --s3-bucket res-deploymentbucket # optional if template file is larger than 50k
+```
+
+* template example
+
+```yml
+---
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Goldwallet Resource Definations
+Parameters:
+  Stage:
+    Type: String
+    AllowedValues:
+      - prd
+      - uat
+      - dev
+Resources:
+  usersTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    Properties:
+      AttributeDefinitions:
+      - AttributeName: id
+        AttributeType: S
+      - AttributeName: create_date
+        AttributeType: S
+      KeySchema:
+      - AttributeName: id
+        KeyType: HASH
+      - AttributeName: create_date
+        KeyType: RANGE
+      BillingMode: PAY_PER_REQUEST
+      StreamSpecification:
+        StreamViewType: NEW_IMAGE
+      TableName: !Sub 'users-${Stage}'
+      GlobalSecondaryIndexes:
+      - IndexName: users-create_date-GSI
+        KeySchema:
+        - AttributeName: create_date
+          KeyType: HASH
+        - AttributeName: id
+          KeyType: RANGE
+        Projection:
+          ProjectionType: ALL
+```
+
 ## CloudWatch Logs Insights
 
 * count

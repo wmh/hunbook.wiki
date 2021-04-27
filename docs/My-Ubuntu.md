@@ -14,6 +14,8 @@
   * gnome-paint
   * [Pinta](https://pinta-project.com/pintaproject/pinta/)
 * Chart
+  * draw.io
+  * Lucid chart
   * [Edraw Max](https://www.edrawsoft.com/download-edrawmax-linux.php)
 * CAD
   * [LibreCAD](https://librecad.org/)

@@ -1,4 +1,17 @@
 
+## docker
+
+```sh
+docker pull webdevops/php-nginx
+
+sudo docker run -d \
+    --restart unless-stopped \
+    --name postgres \
+    -p 8880:80 \
+    -v /data/phpapp:/app \
+    webdevops/php-nginx
+```
+
 ## bcmath
 
 ```

@@ -25,6 +25,13 @@
 * VPN
   * [OpenFortiGUI](https://github.com/theinvisible/openfortigui)
 
+* Remove
+
+```
+sudo apt purge libreoffice* thunderbird*
+```
+
+
 ## Virtual cam
 
 * [Virtual camera support](https://github.com/webcamoid/webcamoid/wiki/Virtual-camera-support)

@@ -1,4 +1,19 @@
 
+## vscode conf
+
+
+```json
+{
+    "files.trimTrailingWhitespace": true,
+    "go.testFlags": [
+        "-v"
+    ],
+    "go.testEnvVars": {
+        "GOFLAGS": "-count=1"
+    }
+}
+```
+
 ## docker build-env
 
 ```sh

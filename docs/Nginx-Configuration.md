@@ -54,6 +54,32 @@ server {
 }
 ```
 
+### with CORS
+
+```conf
+location /pp {
+    if ($request_method = 'OPTIONS') {
+        add_header 'Access-Control-Allow-Origin' '*';
+        add_header 'Access-Control-Allow-Credentials' 'true';
+        add_header 'Access-Control-Allow-Headers' '*';
+        add_header 'Access-Control-Allow-Methods' 'GET';
+        add_header 'Access-Control-Max-Age' 86400;
+        add_header 'Content-Type' 'text/plain charset=UTF-8';
+        add_header 'Content-Length' 0;
+        return 204;
+    }
+    # add_header "X-DEBUG" $args;
+    # return 200;
+
+    resolver 8.8.8.8;
+    proxy_ssl_session_reuse off;
+    proxy_set_header Origin $args;
+    proxy_pass $args;
+    proxy_hide_header Access-Control-Allow-Origin;
+    add_header Access-Control-Allow-Origin *;
+}
+```
+
 ## log response body
 
 ```sh

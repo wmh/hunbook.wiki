@@ -1,6 +1,4 @@
 
-
-
 ```sh
 certbot --version
 
@@ -12,7 +10,7 @@ certbot certonly --manual --agree-tos \
     --email you@example.com \
     --preferred-challenges dns \
     --manual-public-ip-logging-ok \
-    --server https://acme-v02.api.letsencrypt.org/directory \
+    --server https://acme-v02.api.letsencrypt.org/directory
 ```
 
 ```sh

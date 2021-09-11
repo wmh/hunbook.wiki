@@ -1,3 +1,11 @@
+## gm - crop
+
+```
+gm convert 'dino.png' -crop 24x24+0+0  dino0.png
+gm convert 'dino.png' -crop 24x24+24+0 dino1.png
+gm convert 'dino.png' -crop 24x24+48+0 dino2.png
+```
+
 ## SSH
 
 * reverse ssh tunnel

@@ -1,5 +1,9 @@
 ## cURL
 
+```sh
+echo '{"k":"v"}' | gzip | curl -v -i --data-binary @- -H "Content-Encoding: gzip" example.com
+```
+
 * `-i` 顯示 response header
 * `-v` verbose，可觀察 request header
 

@@ -1,4 +1,9 @@
 
+#
+
+* [Authenticating as a service account](https://cloud.google.com/docs/authentication/production#auth-cloud-implicit-nodejs)
+  * NodeJS 版本不用指定 project-id
+
 # on-premises
 
 ```sh

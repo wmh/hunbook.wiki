@@ -92,3 +92,19 @@ gcloud run deploy
         | --context=CONTEXT --kubeconfig=KUBECONFIG]
     [GCLOUD_WIDE_FLAG …]
 ```
+
+# env
+
+```
+CNB_GROUP_ID=1000
+CNB_STACK_ID=google
+CNB_USER_ID=1000
+DEBIAN_FRONTEND=noninteractive
+HOME=/home/cnb
+K_CONFIGURATION=api
+K_REVISION=api-00023-div
+K_SERVICE=api
+PATH=/layers/google.go.build/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PORT=8080
+PWD=/workspace
+```

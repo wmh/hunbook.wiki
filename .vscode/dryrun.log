@@ -1,0 +1,6 @@
+make --dry-run --always-make --keep-going --print-directory
+make: Entering directory '/home/wmh/workspaces/github/hunbook.wiki'
+make: Leaving directory '/home/wmh/workspaces/github/hunbook.wiki'
+ 
+make: *** No targets specified and no makefile found.  Stop.
+

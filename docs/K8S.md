@@ -39,6 +39,13 @@ kubectl expose pod my-pod --type=NodePort --name=my-pod-service
 `kubectl rollout undo deploy <deployment-name>`	回滾Pod到先前一個版本
 `kubectl rollout undo deploy <deployment-name> --to-revision=n`	回滾Pod到某個特定版本
 
+* configmaps
+
+```sh
+kubectl describe configmaps game-config
+```
+
+
 ## keywords
 
 - `ClusterIP` 服务是 Kubernetes 的默认服务。它给你一个集群内的服务，集群内的其它应用都可以访问该服务。集群外部无法访问它。
@@ -49,4 +56,5 @@ kubectl expose pod my-pod --type=NodePort --name=my-pod-service
 - `Service` - 在 Pod 前面再接一層橋樑，確保每次存取應用程式服務時，都能連結到正在運行的Pod
 
 ## Anthos - 多雲管理平台
+
 

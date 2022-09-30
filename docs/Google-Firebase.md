@@ -1,4 +1,10 @@
 
+## Project
+
+```sh
+firebase use <project-id>
+```
+
 ## Forestore
 
 ```

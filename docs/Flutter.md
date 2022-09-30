@@ -25,3 +25,7 @@ flutter pub upgrade
 cd android
 ./gradlew signingReport
 ```
+
+* 加到 firebase 專案
+* 下載 google-service.json
+

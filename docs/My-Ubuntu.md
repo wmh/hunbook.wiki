@@ -2,9 +2,10 @@
 
 * Chinese
   * [fcitx + chewing](https://gist.github.com/tanyuan/c0d4ee15cf0c9c93da28cc1cf0ff87b3)
+  * Ubuntu 22.04: https://jute.pw/linux/fcitx5-with-chewing-on-ubuntu-22-04-lts/
   * Ubuntu 19.04：
     * 選 fctix，把系統的其他輸入法移除，直接用 fctix conf 視窗設定。
-    * vscode 要從官網下載安裝、把 ctrl + space 的其他設定移除。
+    * vscode 要從官網下載安裝、把 ctrl + space 的其他設定移除。    *
 * wine wechat/QQ/baidu pan
   * [wine](https://www.lulinux.com/archives/1319)
   * [wechat](https://www.itread01.com/content/1542565772.html)
@@ -30,6 +31,42 @@
 ```
 sudo apt purge libreoffice* thunderbird*
 ```
+
+## Ubuntu 22.04
+
+* GPU process isn't usable: The `--no-sandbox` flag also works with the .rpm version.
+
+
+## HDMI monitor not found!
+
+```sh
+sudo apt purge *nvidia*
+sudo apt autoremove
+
+sudo apt-get install -f
+
+sudo su
+for FILE in $(dpkg-divert --list | grep nvidia-340 | awk '{print $3}'); do dpkg-divert --remove $FILE; done
+exit
+
+sudo apt-get install -f
+sudo apt-get update
+sudo apt-get upgrade
+
+sudo ubuntu-drivers autoinstall
+```
+
+```
+'make' -j6 KVER=5.15.0-41-generic KSRC=/lib/modules/5.15.0-41-generic/build....(bad exit status: 2)
+ERROR (dkms apport): binary package for rtl8812au: 5.6.4.2 not found
+Error! Bad return status for module build on kernel: 5.15.0-41-generic (x86_64)
+Consult /var/lib/dkms/rtl8812au/5.6.4.2/build/make.log for more information.
+```
+
+* shutdown
+* Power on
+* Suggested by:
+  * https://askubuntu.com/questions/1246654/ubuntu-20-04-second-monitor-on-hdmi-port-not-detected
 
 
 ## Virtual cam

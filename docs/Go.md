@@ -10,7 +10,10 @@
     ],
     "go.testEnvVars": {
         "GOFLAGS": "-count=1"
-    }
+    },
+    "[go]": {
+        "editor.defaultFormatter": "golang.go"
+    },
 }
 ```
 

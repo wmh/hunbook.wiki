@@ -1,6 +1,9 @@
 ## control
 
 * pane movement: `ctrl-b` + `arrow keys`
+* pane toggle resize: `ctrl-b` + `z`
+* pane toggle next layout: `ctrl-b` + `space`
+* pane toggle layout: `ctrl-b` + `m-1~5` (`m` is `ESC` in MAC)
 
 ## multi-panes example
 

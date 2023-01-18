@@ -124,6 +124,27 @@ aws dynamodb scan \
   --expression-attribute-values='{":supprt_type":{"S":"support"}}'
 ```
 
+* PutItem
+
+```sh
+aws --profile $PROFILE \
+    dynamodb put-item \
+    --table-name $TABLE_NAME \
+    --item '{"order_id":{"S":"'$ORDER_ID'"},"timestamp":{"N":"1674007200"},"investment":{"N":"110"},"total_balance":{"N":"110.25"}}'
+```
+
+* BatchWrite
+
+```sh
+aws --profile $PROFILE \
+    dynamodb batch-write-item \
+    --request-items '{"'$TABLE_NAME'":
+    [
+        {"PutRequest":{"Item":{"order_id":{"S":"'$ORDER_ID'"},"timestamp":{"N":"1672797600"},"investment":{"N":"500"},"total_balance":{"N":"500"}}}},
+        {"PutRequest":{"Item":{"order_id":{"S":"'$ORDER_ID'"},"timestamp":{"N":"1672801200"},"investment":{"N":"500"},"total_balance":{"N":"500"}}}}
+    ]}'
+```
+
 ## CloudWatch
 
 * ReadThrottleEvents

@@ -38,6 +38,20 @@ docker run --name mysql8 \
 mysql -h 127.0.0.1 -P 3306 -u root -p
 ```
 
+## docker phpmyadmin
+
+```sh
+docker pull phpmyadmin:latest
+
+docker run --name phpmyadmin -d \
+    --restart unless-stopped \
+    --link mysql57:db \
+    -e PMA_ARBITRARY=1 \
+    -p 9980:80 \
+    -v /Users/wmh/.config/phpmyadmin/config.user.inc.php:/etc/phpmyadmin/config.user.inc.php \
+    phpmyadmin
+```
+
 ## Timezone
 
 **Client 要明確表示自己的時區，Date/Time/Timestamp 才會正確顯示及處理**

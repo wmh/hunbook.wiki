@@ -4,6 +4,8 @@
 * pane toggle resize: `ctrl-b` + `z`
 * pane toggle next layout: `ctrl-b` + `space`
 * pane toggle layout: `ctrl-b` + `m-1~5` (`m` is `ESC` in MAC)
+  * `m-1`: vertical split
+  * `m-2`: horizontal split
 
 ## multi-panes example
 

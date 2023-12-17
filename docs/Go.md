@@ -17,6 +17,13 @@
 }
 ```
 
+## mac
+
+```sh
+-tag=dynamic
+```
+
+
 ## docker build-env
 
 ```sh

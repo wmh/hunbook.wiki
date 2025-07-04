@@ -37,3 +37,14 @@ volumes:
   kafka_data:
     driver: local
 ```
+
+
+
+```sh
+kafka-consumer-groups.sh --bootstrap-server localhost:9092 --list
+kafka-consumer-groups.sh --bootstrap-server localhost:9092 --group local-test --describe
+kafka-consumer-groups.sh --bootstrap-server localhost:9092 --group local-test --reset-offsets --to-latest --execute
+
+kafka-topics.sh --bootstrap-server localhost:9092 --list
+kafka-topics.sh --bootstrap-server localhost:9092 --topic my-topic-1 --describe
+```

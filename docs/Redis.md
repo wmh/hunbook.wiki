@@ -22,6 +22,15 @@ redis-cli --scan --pattern benchmark* | xargs -L 1 redis-cli del  # for cluster
 ## start single instance
 
 ```sh
+export PORT=6381
+docker run --name valkey8 -d \
+    --restart unless-stopped \
+    -p $PORT:6379 \
+    -v "/data/valkey/$PORT":/data \
+    valkey/valkey
+```
+
+```sh
 export REDIS_PASSWD=YOUR_REDIS_PASSWD
 export PORT=7000
 docker run --name "redis-$PORT" -d \

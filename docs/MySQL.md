@@ -25,12 +25,16 @@ docker pull mysql:8.0
 ```sh
 docker run --name mysql8 \
     --restart unless-stopped \
-    -e MYSQL_ROOT_PASSWORD=changeit \
+    -e MYSQL_ROOT_PASSWORD=CHANGE_THIS_PASSWORD \
     -v mysql8-data:/var/lib/mysql \
     -p 3306:3306 \
     -d \
     mysql:8.0
 ```
+
+**Security Note:** Replace `CHANGE_THIS_PASSWORD` with a strong password and consider:
+- Not exposing port 3306 externally (remove `-p` flag for internal-only access)
+- Using MySQL secrets or environment variable files instead of command-line arguments
 
 * **MySQL 8 docker 跑起來後大約要等十幾秒鐘後才能連線**
 

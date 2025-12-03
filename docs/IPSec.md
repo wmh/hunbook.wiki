@@ -1,6 +1,9 @@
+# IPSec
 
-## ipsec cli
+## IPSec CLI Commands
 
-```
+Check traffic status:
+
+```bash
 /usr/local/sbin/ipsec whack --trafficstatus
 ```

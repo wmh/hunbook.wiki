@@ -184,27 +184,29 @@ AWS.config.update({
  * target table 欄位可以比較多，給 FILLRECORD 參數可填入預設值
  * source 欄位比較多則會出錯，只能先存到暫存表再複製到目的表
 
-```
+```sql
 COPY public.test1(datetime,host,mcc,uuid,cnl,dt)
   FROM 's3://my-bucket/my/path/app.log'
-  CREDENTIALS 'aws_access_key_id=A...Q;aws_secret_access_key=0...N'
+  CREDENTIALS 'aws_access_key_id=YOUR_ACCESS_KEY_ID;aws_secret_access_key=YOUR_SECRET_ACCESS_KEY'
   FILLRECORD TRUNCATECOLUMNS IGNOREBLANKLINES MAXERROR 100;
 ```
 
+**Security Note:** Use IAM roles instead of hardcoded credentials when possible.
+
 * UNLOAD TO S3
 
-```
+```sql
 UNLOAD ('SELECT DISTINCT uuid FROM test1 WHERE uuid<>\\'\\' AND (mcc=\\'310\\' OR mcc=\\'311\\')')
   TO 's3://my-bucket/my/path/uuid.log'
-  CREDENTIALS 'aws_access_key_id=A...Q;aws_secret_access_key=0...N'
+  CREDENTIALS 'aws_access_key_id=YOUR_ACCESS_KEY_ID;aws_secret_access_key=YOUR_SECRET_ACCESS_KEY'
   GZIP NULL '' ALLOWOVERWRITE;
 ```
 
 * COPY FROM DynamoDB
 
-```
+```sql
 COPY public.users
   FROM 'dynamodb://Users'
-  CREDENTIALS 'aws_access_key_id=A...Q;aws_secret_access_key=0...N'
+  CREDENTIALS 'aws_access_key_id=YOUR_ACCESS_KEY_ID;aws_secret_access_key=YOUR_SECRET_ACCESS_KEY'
   readratio 90 MAXERROR 100;
 ```

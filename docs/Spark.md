@@ -1,9 +1,11 @@
-## install
+# Apache Spark
 
-* Download Spark
+## Installation
 
-* Build
+1. Download Spark from the [official website](https://spark.apache.org/downloads.html)
 
-```
-$ sbt/sbt assembly
+2. Build from source:
+
+```bash
+sbt/sbt assembly
 ```

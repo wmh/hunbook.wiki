@@ -26,8 +26,10 @@ curl -D headers.txt http://localhost/
 * `-d` POST
 
 ```sh
-curl -d "user=user&password=pass" http://localhost/login
+curl -d "user=username&password=your_password" http://localhost/login
 ```
+
+**Security Note:** This is an example. In production, always use HTTPS for transmitting credentials.
 
 * `-F` form string (for file upload)
 

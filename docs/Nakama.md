@@ -80,7 +80,9 @@ volumes:
 sudo docker-compose up
 ```
 
-* console: http://127.0.0.1:7351/ admin:password
+* console: http://127.0.0.1:7351/ (default credentials: admin:password)
+
+**Security Note:** Change the default admin password immediately in production. Access the console only over localhost or through a secure tunnel.
 
 ## Auth
 

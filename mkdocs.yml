@@ -8,11 +8,82 @@ nav:
       - System-Modifications: PHP-CodeIgniter-System-Modifications.md
     - common: PHP.md
     - activemq: PHP-activemq.md
+    - amf: PHP-amf.md
+    - laravel: PHP-laravel.md
+    - mcrypt: PHP-mcrypt.md
     - medoo: PHP-medoo.md
     - SCWS: PHP-SCWS.md
     - solr: PHP-solr.md
     - SpeedTest: PHP-SpeedTest.md
     - stdin: PHP-stdin.md
     - Upgrades: PHP-Upgrades.md
-  - Others:
+  - Go:
+    - Go: Go.md
+    - gorm: Go-gorm.md
+    - packages: Go-packages.md
+  - Python: Python.md
+  - Google:
+    - API: Google-API.md
+    - AD Category: Google-AD-Category.md
+    - CloudRun: Google-CloudRun.md
+    - Firebase: Google-Firebase.md
+    - GCP: Google-GCP.md
+    - gcloud CLI: Google-gcloud-cli.md
+  - AWS:
+    - AWS: AWS.md
+    - CLI: AWS-cli.md
+    - DynamoDB: AWS-DynamoDB.md
+  - GCP:
+    - GCP: GCP.md
+    - gcloud: gcloud.md
+  - Web & Servers:
+    - Apache Configuration: Apache-Configuration.md
+    - Nginx Configuration: Nginx-Configuration.md
+    - HTTP: HTTP.md
+  - Database:
+    - MongoDB: MongoDB.md
+    - MySQL: MySQL.md
+    - Redis: Redis.md
+    - ElasticSearch: ElasticSearch.md
+  - DevOps & Tools:
+    - Git: Git.md
+    - Jenkins: Jenkins.md
+    - K8S: K8S.md
+    - Supervisord: Supervisord.md
+    - LogRotate: LogRotate.md
+    - Logstash: Logstash.md
+  - Linux:
+    - Linux: Linux.md
+    - LinuxDeepin: LinuxDeepin.md
+    - My Ubuntu: My-Ubuntu.md
+    - tmux: tmux.md
+    - VIM: VIM.md
+    - VNC: VNC.md
+    - AWK: AWK.md
+  - Security & Network:
+    - AES: AES.md
+    - IPSec: IPSec.md
+    - LetsEncrypt: LetsEncrypt.md
+    - MitmProxy: MitmProxy.md
+    - OpenVPN: OpenVPN.md
+    - Openssl: Openssl.md
+    - Shadowsocks: Shadowsocks.md
+    - VPS: VPS.md
+  - Mobile & Game Dev:
+    - Android: Android.md
+    - Flutter: Flutter.md
+    - React Native: React-Native.md
     - Phaser3: Phaser3.md
+    - Nakama: Nakama.md
+  - Messaging & Streaming:
+    - Apache Kafka: Apache-Kafka.md
+    - Spark: Spark.md
+    - SRS: SRS.md
+  - Utilities:
+    - API Examples: API-Examples.md
+    - Architecture: Architecture.md
+    - Best Practices: Best-Practices.md
+    - cURL & wget: cURL-&-wget.md
+    - Phonetic Symbols: Phonetic-Symbols.md
+    - Regular Expression Examples: Regular-Expression-Examples.md
+    - snidump: snidump.md
